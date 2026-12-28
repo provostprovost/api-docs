@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.provostprovost/eu-einvoice",
+  "title": "EU E-Invoice Validator & UBL 2.1 Generator MCP",
+  "description": "Stateless zero-storage validator, canonical EN 16931 JSON parser, and self-verified UBL 2.1 XML generator for XRechnung 3.0, Peppol BIS 3.0, and Factur-X PDF/A-3.",
+  "version": "0.1.0",
+  "websiteUrl": "https://provostprovost.github.io/api-docs/einvoice/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://provost--eu-einvoice-en16931-validator.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token in Bearer format (Bearer apify_api_...)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

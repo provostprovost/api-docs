@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ERCOT Texas Grid Telemetry, LMP Prices &amp; GIS Interconnection Queue API</title>
+  <meta name="description" content="Verified live Texas ERCOT power grid telemetry (frequency, demand, PRC reserves, fuel mix, battery storage), 5-min Hub/Load Zone LMPs with curtailment alerts, and searchable monthly GIS Interconnection Queue." />
+  <style>
+    :root { --bg: #0b1120; --card: #111827; --border: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --green: #34d399; --amber: #fbbf24; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 40px 20px 64px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; font-size: 14px; }
+    .nav a { color: var(--muted); text-decoration: none; margin-right: 16px; }
+    .nav a:hover { color: var(--text); }
+    .hero { display: flex; gap: 20px; align-items: center; margin-bottom: 24px; }
+    .hero img { width: 72px; height: 72px; border-radius: 16px; border: 1px solid var(--border); }
+    h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; }
+    .sub { color: var(--muted); margin: 0; font-size: 16px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 32px; }
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 14px; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 24px 0; }
+    .metric { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .metric .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric .val { font-size: 24px; font-weight: 700; margin-top: 4px; color: var(--amber); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 24px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--accent); }
+    pre { background: #020617; border: 1px solid var(--border); border-radius: 10px; padding: 16px; overflow-x: auto; font-size: 13px; color: #e2e8f0; }
+    code { font-family: ui-monospace, SFMono-Regular, monospace; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .pill { display: inline-block; background: rgba(52, 211, 153, 0.14); color: var(--green); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div>
+        <a href="../">&larr; All APIs</a>
+        <a href="../pack3d/">Pack3D</a>
+        <a href="../einvoice/">EU E-Invoice</a>
+        <a href="../openapi/">Interactive OpenAPI</a>
+      </div>
+      <span class="pill">Dallas Hosted (us-south1) &middot; Native MCP</span>
+    </div>
+
+    <div class="hero">
+      <img src="../assets/ercot-grid-logo.png" alt="ERCOT Grid API Logo" />
+      <div>
+        <h1>ERCOT Texas Grid Telemetry, LMP Prices &amp; GIS Queue API</h1>
+        <p class="sub">Unified, verified JSON &amp; MCP access to live Texas grid conditions, 5-min Hub/Load Zone LMP prices with curtailment alerts, hourly reserve forecasts, and ERCOT's 1,667-project monthly GIS Interconnection Queue.</p>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://apify.com/provost/ercot-texas-grid-telemetry-api">Try on Apify Store ($0.004/call + MCP)</a>
+      <a class="btn btn-secondary" href="https://rapidapi.com/BrianProvost/api/ercot-texas-grid-telemetry-lmp-prices-gis-queue">Subscribe on RapidAPI (Free 50/mo)</a>
+      <a class="btn btn-secondary" href="../openapi/?spec=ercot-grid">OpenAPI 3.1 Reference</a>
+    </div>
+
+    <p style="font-size:13px;color:var(--muted);margin-bottom:8px;"><strong>Example live capture from our API (Dec 28, 2026):</strong></p>
+    <div class="metrics">
+      <div class="metric"><div class="label">Grid Frequency</div><div class="val" style="color:var(--green);">59.983 Hz</div></div>
+      <div class="metric"><div class="label">System Demand</div><div class="val">51,522 MW</div></div>
+      <div class="metric"><div class="label">PRC Reserves</div><div class="val" style="color:var(--accent);">22,448 MW</div></div>
+      <div class="metric"><div class="label">GIS Queue Projects</div><div class="val">1,667</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>5 ERCOT Sources &rarr; 1 Verified JSON</h3>
+        <p style="margin:0;color:var(--muted);">Combines ERCOT PRC reserves, fuel mix, battery storage (ESR), supply/demand, and legacy HTML system conditions into one clean schema verified for grid physics (58–62 Hz, positive load/capacity).</p>
+      </div>
+      <div class="card">
+        <h3>Automated Curtailment Signals</h3>
+        <p style="margin:0;color:var(--muted);">Pass <code>?curtailThresholdUsd=75</code> to <code>/v1/prices/realtime</code> for instant boolean <code>curtailRecommended</code> triggers across all 15 Texas Hubs &amp; Load Zones.</p>
+      </div>
+      <div class="card">
+        <h3>Searchable Monthly GIS Queue</h3>
+        <p style="margin:0;color:var(--muted);">Auto-discovers and parses ERCOT's 650 KB+ monthly <code>GIS_Report_*.xlsx</code> by exact Excel column letter — filter Texas Solar, Wind, and BESS battery projects by county, zone, MW, IA signed, and COD year.</p>
+      </div>
+    </div>
+
+    <h2>Endpoints</h2>
+    <table>
+      <thead><tr><th>Method &amp; Path</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /v1/grid/snapshot</code></td><td>Live frequency, inertia, actual demand, PRC reserves, EEA status, fuel mix &amp; battery storage</td></tr>
+        <tr><td><code>GET /v1/prices/realtime</code></td><td>All 15 Hub/Load Zone 5-min LMPs, RTRDPA adder, negative-price/scarcity flags, curtailment trigger &amp; 15-min history</td></tr>
+        <tr><td><code>GET /v1/supply-demand/forecast</code></td><td>Hourly demand, available capacity, wind/solar/ESR capacity, reserve margin % &amp; tightest reserve hour</td></tr>
+        <tr><td><code>GET /v1/interconnection/queue</code></td><td>Filterable monthly GIS Generator Interconnection Queue + aggregate MW pipeline rollups</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Example: Search 100 MW+ Signed Texas Battery Storage Projects</h2>
+    <pre><code>curl "https://provost--ercot-texas-grid-telemetry-api.apify.actor/v1/interconnection/queue?technology=BA&amp;iaSigned=true&amp;minMw=100&amp;limit=25" \
+  -H "Authorization: Bearer YOUR_APIFY_TOKEN"</code></pre>
+
+    <footer>
+      Sourced from official public ERCOT grid data and MIS GIS reports (<code>ercot.com</code>), cached responsibly (45s real-time / 6h monthly GIS). Operational decision-support API only — not official ERCOT settlement billing statements or financial trading advice. &middot;
+      <a href="../privacy/">Privacy</a> &middot; <a href="../terms/">Terms</a>
+    </footer>
+  </div>
+</body>
+</html>

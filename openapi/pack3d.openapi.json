@@ -1,0 +1,1065 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Pack3D Cartonization & Packing API",
+    "version": "0.1.0",
+    "description": "Deterministic 3D bin-packing, multi-box cartonization, carrier DIM-weight optimization, and isometric SVG packing diagrams with mandatory independent geometric verification. Zero payload storage."
+  },
+  "components": {
+    "schemas": {},
+    "parameters": {}
+  },
+  "paths": {
+    "/v1/pack": {
+      "post": {
+        "summary": "Solve 3D cartonization & multi-box packing",
+        "description": "Computes an independently verified 3D packing plan (coordinates, rotations, step-by-step order, fill ratio, DIM weight, optional isometric SVG). Zero payload storage.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "containers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "example": "box-medium"
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "example": "UPS Medium 12x10x8"
+                        },
+                        "length": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100000,
+                          "example": 12
+                        },
+                        "width": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100000,
+                          "example": 10
+                        },
+                        "height": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100000,
+                          "example": 8
+                        },
+                        "outerLength": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100000
+                        },
+                        "outerWidth": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100000
+                        },
+                        "outerHeight": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100000
+                        },
+                        "maxWeight": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 1000000,
+                          "example": 30
+                        },
+                        "emptyWeight": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100000,
+                          "default": 0,
+                          "example": 0.4
+                        },
+                        "cost": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1000000,
+                          "example": 1.25
+                        },
+                        "perWeightUnitCost": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 10000,
+                          "example": 0.55
+                        },
+                        "quantityAvailable": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 500
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "length",
+                        "width",
+                        "height",
+                        "maxWeight"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 50
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "example": "sku-mug"
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "example": "Ceramic Mug"
+                        },
+                        "length": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100000,
+                          "example": 5
+                        },
+                        "width": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100000,
+                          "example": 4
+                        },
+                        "height": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100000,
+                          "example": 4
+                        },
+                        "weight": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1000000,
+                          "example": 0.9
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 250,
+                          "default": 1,
+                          "example": 4
+                        },
+                        "allowRotation": {
+                          "type": "boolean",
+                          "default": true
+                        },
+                        "keepUp": {
+                          "type": "boolean",
+                          "default": false
+                        },
+                        "fragile": {
+                          "type": "boolean",
+                          "default": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "length",
+                        "width",
+                        "height",
+                        "weight"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 200
+                  },
+                  "options": {
+                    "type": "object",
+                    "properties": {
+                      "units": {
+                        "type": "string",
+                        "enum": [
+                          "in_lb",
+                          "cm_kg"
+                        ],
+                        "default": "in_lb"
+                      },
+                      "objective": {
+                        "type": "string",
+                        "enum": [
+                          "min_cost",
+                          "min_boxes",
+                          "min_volume"
+                        ],
+                        "default": "min_volume"
+                      },
+                      "dimDivisor": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 100000,
+                        "example": 139
+                      },
+                      "requireSupport": {
+                        "type": "boolean",
+                        "default": true
+                      },
+                      "minSupportRatio": {
+                        "type": "number",
+                        "minimum": 0.01,
+                        "maximum": 1,
+                        "default": 0.6
+                      },
+                      "includeSvg": {
+                        "type": "boolean",
+                        "default": false
+                      },
+                      "maxSolveMs": {
+                        "type": "integer",
+                        "minimum": 20,
+                        "maximum": 2000,
+                        "default": 250
+                      }
+                    },
+                    "default": {}
+                  }
+                },
+                "required": [
+                  "containers",
+                  "items"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verified 3D packing solution",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "units": {
+                      "type": "string",
+                      "enum": [
+                        "in_lb",
+                        "cm_kg"
+                      ],
+                      "default": "in_lb"
+                    },
+                    "objective": {
+                      "type": "string",
+                      "enum": [
+                        "min_cost",
+                        "min_boxes",
+                        "min_volume"
+                      ],
+                      "default": "min_volume"
+                    },
+                    "strategyUsed": {
+                      "type": "string"
+                    },
+                    "solveDurationMs": {
+                      "type": "number"
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {
+                        "totalContainersUsed": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "totalItemsPacked": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "totalItemsUnpacked": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "averageFillRatio": {
+                          "type": "number"
+                        },
+                        "totalOuterVolume": {
+                          "type": "number"
+                        },
+                        "totalGrossWeight": {
+                          "type": "number"
+                        },
+                        "totalBillableWeight": {
+                          "type": "number"
+                        },
+                        "totalEstimatedCost": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "totalContainersUsed",
+                        "totalItemsPacked",
+                        "totalItemsUnpacked",
+                        "averageFillRatio",
+                        "totalOuterVolume",
+                        "totalGrossWeight",
+                        "totalBillableWeight",
+                        "totalEstimatedCost"
+                      ]
+                    },
+                    "boxes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "boxIndex": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "containerId": {
+                            "type": "string"
+                          },
+                          "containerName": {
+                            "type": "string"
+                          },
+                          "dimensions": {
+                            "type": "object",
+                            "properties": {
+                              "length": {
+                                "type": "number"
+                              },
+                              "width": {
+                                "type": "number"
+                              },
+                              "height": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "length",
+                              "width",
+                              "height"
+                            ]
+                          },
+                          "outerDimensions": {
+                            "type": "object",
+                            "properties": {
+                              "length": {
+                                "type": "number"
+                              },
+                              "width": {
+                                "type": "number"
+                              },
+                              "height": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "length",
+                              "width",
+                              "height"
+                            ]
+                          },
+                          "innerVolume": {
+                            "type": "number"
+                          },
+                          "outerVolume": {
+                            "type": "number"
+                          },
+                          "usedVolume": {
+                            "type": "number"
+                          },
+                          "fillRatio": {
+                            "type": "number"
+                          },
+                          "itemsWeight": {
+                            "type": "number"
+                          },
+                          "totalWeight": {
+                            "type": "number"
+                          },
+                          "dimensionalWeight": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "billableWeight": {
+                            "type": "number"
+                          },
+                          "estimatedCost": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "centerOfGravity": {
+                            "type": "object",
+                            "properties": {
+                              "x": {
+                                "type": "number"
+                              },
+                              "y": {
+                                "type": "number"
+                              },
+                              "z": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "x",
+                              "y",
+                              "z"
+                            ]
+                          },
+                          "placements": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "step": {
+                                  "type": "integer",
+                                  "exclusiveMinimum": 0
+                                },
+                                "itemId": {
+                                  "type": "string"
+                                },
+                                "itemName": {
+                                  "type": "string"
+                                },
+                                "instanceIndex": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "x": {
+                                  "type": "number"
+                                },
+                                "y": {
+                                  "type": "number"
+                                },
+                                "z": {
+                                  "type": "number"
+                                },
+                                "length": {
+                                  "type": "number"
+                                },
+                                "width": {
+                                  "type": "number"
+                                },
+                                "height": {
+                                  "type": "number"
+                                },
+                                "weight": {
+                                  "type": "number"
+                                },
+                                "rotation": {
+                                  "type": "string",
+                                  "enum": [
+                                    "LWH",
+                                    "WLH",
+                                    "LHW",
+                                    "HLW",
+                                    "WHL",
+                                    "HWL"
+                                  ]
+                                },
+                                "fragile": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "step",
+                                "itemId",
+                                "instanceIndex",
+                                "x",
+                                "y",
+                                "z",
+                                "length",
+                                "width",
+                                "height",
+                                "weight",
+                                "rotation",
+                                "fragile"
+                              ]
+                            }
+                          },
+                          "svg": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "boxIndex",
+                          "containerId",
+                          "dimensions",
+                          "outerDimensions",
+                          "innerVolume",
+                          "outerVolume",
+                          "usedVolume",
+                          "fillRatio",
+                          "itemsWeight",
+                          "totalWeight",
+                          "dimensionalWeight",
+                          "billableWeight",
+                          "estimatedCost",
+                          "centerOfGravity",
+                          "placements"
+                        ]
+                      }
+                    },
+                    "unpackedItems": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "itemId": {
+                            "type": "string"
+                          },
+                          "quantity": {
+                            "type": "integer",
+                            "exclusiveMinimum": 0
+                          },
+                          "reason": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "itemId",
+                          "quantity",
+                          "reason"
+                        ]
+                      }
+                    },
+                    "verification": {
+                      "type": "object",
+                      "properties": {
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "checksRun": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "violations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "passed",
+                        "checksRun",
+                        "violations"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "strategyUsed",
+                    "solveDurationMs",
+                    "summary",
+                    "boxes",
+                    "unpackedItems",
+                    "verification"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Schema validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "issues": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Verification failed — never billed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pack/svg": {
+      "post": {
+        "summary": "Solve 3D packing and return isometric SVG diagram for the primary box",
+        "description": "Runs the verified 3D cartonization solver and responds directly with image/svg+xml for the first packed box.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "containers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "example": "box-medium"
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "example": "UPS Medium 12x10x8"
+                        },
+                        "length": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100000,
+                          "example": 12
+                        },
+                        "width": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100000,
+                          "example": 10
+                        },
+                        "height": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100000,
+                          "example": 8
+                        },
+                        "outerLength": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100000
+                        },
+                        "outerWidth": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100000
+                        },
+                        "outerHeight": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100000
+                        },
+                        "maxWeight": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 1000000,
+                          "example": 30
+                        },
+                        "emptyWeight": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100000,
+                          "default": 0,
+                          "example": 0.4
+                        },
+                        "cost": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1000000,
+                          "example": 1.25
+                        },
+                        "perWeightUnitCost": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 10000,
+                          "example": 0.55
+                        },
+                        "quantityAvailable": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 500
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "length",
+                        "width",
+                        "height",
+                        "maxWeight"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 50
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "example": "sku-mug"
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "example": "Ceramic Mug"
+                        },
+                        "length": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100000,
+                          "example": 5
+                        },
+                        "width": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100000,
+                          "example": 4
+                        },
+                        "height": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 100000,
+                          "example": 4
+                        },
+                        "weight": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1000000,
+                          "example": 0.9
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 250,
+                          "default": 1,
+                          "example": 4
+                        },
+                        "allowRotation": {
+                          "type": "boolean",
+                          "default": true
+                        },
+                        "keepUp": {
+                          "type": "boolean",
+                          "default": false
+                        },
+                        "fragile": {
+                          "type": "boolean",
+                          "default": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "length",
+                        "width",
+                        "height",
+                        "weight"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 200
+                  },
+                  "options": {
+                    "type": "object",
+                    "properties": {
+                      "units": {
+                        "type": "string",
+                        "enum": [
+                          "in_lb",
+                          "cm_kg"
+                        ],
+                        "default": "in_lb"
+                      },
+                      "objective": {
+                        "type": "string",
+                        "enum": [
+                          "min_cost",
+                          "min_boxes",
+                          "min_volume"
+                        ],
+                        "default": "min_volume"
+                      },
+                      "dimDivisor": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 100000,
+                        "example": 139
+                      },
+                      "requireSupport": {
+                        "type": "boolean",
+                        "default": true
+                      },
+                      "minSupportRatio": {
+                        "type": "number",
+                        "minimum": 0.01,
+                        "maximum": 1,
+                        "default": 0.6
+                      },
+                      "includeSvg": {
+                        "type": "boolean",
+                        "default": false
+                      },
+                      "maxSolveMs": {
+                        "type": "integer",
+                        "minimum": 20,
+                        "maximum": 2000,
+                        "default": 250
+                      }
+                    },
+                    "default": {}
+                  }
+                },
+                "required": [
+                  "containers",
+                  "items"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Isometric 3D SVG diagram of Box #1",
+            "content": {
+              "image/svg+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "No items could be packed into the provided containers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Verification failed — never billed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dim-weight": {
+      "post": {
+        "summary": "Calculate carrier dimensional weight and billable weight",
+        "description": "Determines actual vs. dimensional weight using UPS, FedEx, USPS, DHL metric, or custom carrier divisors.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "length": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "actualWeight": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "units": {
+                    "type": "string",
+                    "enum": [
+                      "in_lb",
+                      "cm_kg"
+                    ],
+                    "default": "in_lb"
+                  },
+                  "carrier": {
+                    "type": "string",
+                    "enum": [
+                      "ups_retail",
+                      "ups_commercial",
+                      "fedex_retail",
+                      "fedex_commercial",
+                      "usps",
+                      "dhl_metric",
+                      "custom"
+                    ],
+                    "default": "ups_retail"
+                  },
+                  "customDivisor": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "length",
+                  "width",
+                  "height",
+                  "actualWeight"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Carrier dimensional weight calculation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "units": {
+                      "type": "string",
+                      "enum": [
+                        "in_lb",
+                        "cm_kg"
+                      ],
+                      "default": "in_lb"
+                    },
+                    "carrier": {
+                      "type": "string"
+                    },
+                    "divisorUsed": {
+                      "type": "number"
+                    },
+                    "cubicVolume": {
+                      "type": "number"
+                    },
+                    "actualWeight": {
+                      "type": "number"
+                    },
+                    "dimensionalWeight": {
+                      "type": "number"
+                    },
+                    "billableWeight": {
+                      "type": "number"
+                    },
+                    "billedBy": {
+                      "type": "string",
+                      "enum": [
+                        "actual",
+                        "dimensional"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "carrier",
+                    "divisorUsed",
+                    "cubicVolume",
+                    "actualWeight",
+                    "dimensionalWeight",
+                    "billableWeight",
+                    "billedBy"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {},
+  "servers": [
+    {
+      "url": "https://pack3d-qiq6z4e5yq-vp.a.run.app",
+      "description": "Production Cloud Run endpoint"
+    }
+  ]
+}

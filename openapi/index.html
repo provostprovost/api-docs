@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interactive OpenAPI 3.1 Reference — Pack3D, EU E-Invoice &amp; ERCOT Grid</title>
+  <style>
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: #0b1120; color: #f8fafc; }
+    .bar { display: flex; gap: 12px; align-items: center; padding: 12px 20px; background: #111827; border-bottom: 1px solid #1e293b; flex-wrap: wrap; }
+    .bar a { color: #94a3b8; text-decoration: none; font-size: 14px; padding: 6px 12px; border-radius: 6px; }
+    .bar a.active, .bar a:hover { background: #1e293b; color: #f8fafc; }
+    .bar strong { margin-right: 8px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a href="../">&larr; Home</a>
+    <strong>OpenAPI 3.1 Spec:</strong>
+    <a id="tab-pack3d" href="?spec=pack3d">Pack3D</a>
+    <a id="tab-einvoice" href="?spec=einvoice">EU E-Invoice</a>
+    <a id="tab-ercot-grid" href="?spec=ercot-grid">ERCOT Grid</a>
+  </div>
+  <div id="scalar-root"></div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const allowed = new Set(["pack3d", "einvoice", "ercot-grid"]);
+    const spec = allowed.has(params.get("spec")) ? params.get("spec") : "pack3d";
+    document.getElementById("tab-" + spec).classList.add("active");
+    const script = document.createElement("script");
+    script.id = "api-reference";
+    script.dataset.url = "./" + spec + ".openapi.json";
+    document.getElementById("scalar-root").appendChild(script);
+    const cdn = document.createElement("script");
+    cdn.src = "https://cdn.jsdelivr.net/npm/@scalar/api-reference";
+    document.body.appendChild(cdn);
+  </script>
+</body>
+</html>

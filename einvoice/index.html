@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EU E-Invoice API — EN 16931, XRechnung 3.0, Peppol BIS 3.0 &amp; Factur-X Validator</title>
+  <meta name="description" content="Stateless Frankfurt-hosted zero-storage European B2B e-invoice validator, canonical EN 16931 JSON parser, and self-verified UBL 2.1 XML generator for XRechnung 3.0, Peppol BIS 3.0, and Factur-X PDF/A-3." />
+  <style>
+    :root { --bg: #0b1120; --card: #111827; --border: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --green: #34d399; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 40px 20px 64px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; font-size: 14px; }
+    .nav a { color: var(--muted); text-decoration: none; margin-right: 16px; }
+    .nav a:hover { color: var(--text); }
+    .hero { display: flex; gap: 20px; align-items: center; margin-bottom: 24px; }
+    .hero img { width: 72px; height: 72px; border-radius: 16px; border: 1px solid var(--border); }
+    h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; }
+    .sub { color: var(--muted); margin: 0; font-size: 16px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 32px; }
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 14px; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 24px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--accent); }
+    pre { background: #020617; border: 1px solid var(--border); border-radius: 10px; padding: 16px; overflow-x: auto; font-size: 13px; color: #e2e8f0; }
+    code { font-family: ui-monospace, SFMono-Regular, monospace; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .pill { display: inline-block; background: rgba(52, 211, 153, 0.14); color: var(--green); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div>
+        <a href="../">&larr; All APIs</a>
+        <a href="../pack3d/">Pack3D</a>
+        <a href="../ercot-grid/">ERCOT Grid</a>
+        <a href="../openapi/">Interactive OpenAPI</a>
+      </div>
+      <span class="pill">Frankfurt EU Hosted &middot; Zero Storage</span>
+    </div>
+
+    <div class="hero">
+      <img src="../assets/einvoice-logo.png" alt="EU E-Invoice API Logo" />
+      <div>
+        <h1>EU E-Invoice Validator, Parser &amp; UBL 2.1 Generator</h1>
+        <p class="sub">Stateless, zero-storage validation and canonical JSON extraction for EN 16931, Germany XRechnung 3.0, Peppol BIS Billing 3.0, and hybrid Factur-X / ZUGFeRD PDF/A-3.</p>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://apify.com/provost/eu-einvoice-en16931-validator">Try on Apify Store ($0.003/validate + MCP)</a>
+      <a class="btn btn-secondary" href="https://rapidapi.com/BrianProvost/api/eu-e-invoice-en-16931-validator-ubl-generator">Subscribe on RapidAPI (Free 25/mo)</a>
+      <a class="btn btn-secondary" href="../openapi/?spec=einvoice">OpenAPI 3.1 Reference</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Zero-Storage Privacy by Design</h3>
+        <p style="margin:0;color:var(--muted);">Hosted in <strong>Frankfurt (<code>europe-west3</code>)</strong>. Invoice XML and hybrid PDFs are extracted and validated strictly in RAM — never written to disk, never persisted, never logged.</p>
+      </div>
+      <div class="card">
+        <h3>Rule-Level Fix Hints + Canonical JSON</h3>
+        <p style="margin:0;color:var(--muted);">Returns official EN 16931 / XRechnung / Peppol rule IDs (<code>BR-CO-16</code>, <code>BR-DE-15</code>, <code>PEPPOL-EN16931-R001</code>) with plain-English fix hints plus normalized <code>BT-1..BT-160</code> JSON.</p>
+      </div>
+      <div class="card">
+        <h3>Self-Verified UBL 2.1 Generation</h3>
+        <p style="margin:0;color:var(--muted);"><code>POST /v1/generate/ubl</code> validates its own generated XML against the requested profile before returning. Missing mandatory fields return HTTP <code>422</code> and are never billed.</p>
+      </div>
+    </div>
+
+    <h2>Standards &amp; Rules Covered</h2>
+    <table>
+      <thead><tr><th>Profile</th><th>Input Syntax</th><th>Key Validations</th></tr></thead>
+      <tbody>
+        <tr><td><code>en16931</code></td><td>UBL 2.1 &amp; UN/CEFACT CII</td><td><code>BR-01..27</code> mandatory fields, <code>BR-CO-10..18</code> line/header math, <code>BR-S-09</code> VAT calculation</td></tr>
+        <tr><td><code>xrechnung_3</code></td><td>UBL 2.1 &amp; CII</td><td>Leitweg-ID (<code>BR-DE-15</code>), Seller Contact (<code>BR-DE-5/6/7</code>), Endpoint (<code>BR-DE-21</code>), Payment (<code>BR-DE-1/17/19</code>) + <strong>ISO 13616 Mod-97 IBAN checksum</strong></td></tr>
+        <tr><td><code>peppol_bis_3</code></td><td>UBL 2.1</td><td><code>PEPPOL-EN16931-R001/R003/R004/R008/R010/R020</code> scheme &amp; endpoint rules</td></tr>
+        <tr><td><code>facturx_en16931</code></td><td>Hybrid PDF/A-3 &amp; CII</td><td>In-memory FlateDecode extraction of embedded <code>factur-x.xml</code> / <code>zugferd-invoice.xml</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Sample Validation Output</h2>
+    <pre><code>{
+  "valid": true,
+  "detectedSyntax": "UBL_INVOICE",
+  "profileEvaluated": "xrechnung_3",
+  "summary": { "fatalCount": 0, "warningCount": 0, "rulesChecked": 32, "durationMs": 3.06 },
+  "findings": [],
+  "invoice": {
+    "invoiceNumber": "INV-2027-0001",
+    "currencyCode": "EUR",
+    "buyerReference": "991-12345-67",
+    "totals": { "lineExtensionAmount": 250.0, "taxExclusiveAmount": 250.0, "taxAmount": 47.5, "payableAmount": 297.5 }
+  }
+}</code></pre>
+
+    <footer>
+      Stateless in-memory validation — zero invoice storage. Informational compliance validation; does not replace official national tax authority clearance portals or legal/tax advice. &middot;
+      <a href="../privacy/">Privacy</a> &middot; <a href="../terms/">Terms</a>
+    </footer>
+  </div>
+</body>
+</html>

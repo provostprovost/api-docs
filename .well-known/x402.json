@@ -1,0 +1,65 @@
+{
+  "x402Version": 2,
+  "name": "Autonomous Deterministic API Catalog",
+  "status": "local-preview",
+  "services": [
+    {
+      "id": "pack3d",
+      "name": "Pack3D Cartonization & Packing API",
+      "mcpEndpoint": "/mcp",
+      "openapi": "/openapi.json",
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/v1/pack",
+          "priceUsd": "0.010",
+          "asset": "USDC",
+          "network": "eip155:8453",
+          "description": "Verified 3D cartonization & multi-box packing solve"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/pack/svg",
+          "priceUsd": "0.012",
+          "asset": "USDC",
+          "network": "eip155:8453",
+          "description": "Verified 3D cartonization solve + isometric SVG diagram"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/dim-weight",
+          "priceUsd": "0.002",
+          "asset": "USDC",
+          "network": "eip155:8453",
+          "description": "Carrier dimensional weight calculation"
+        }
+      ]
+    },
+    {
+      "id": "einvoice",
+      "name": "EU E-Invoice Validator & Generator API",
+      "region": "europe-west3",
+      "zeroPayloadStorage": true,
+      "mcpEndpoint": "/mcp",
+      "openapi": "/openapi.json",
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/v1/validate",
+          "priceUsd": "0.003",
+          "asset": "USDC",
+          "network": "eip155:8453",
+          "description": "EU EN 16931 / Peppol BIS 3.0 / XRechnung 3.0 / Factur-X PDF validation & JSON parse"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/generate/ubl",
+          "priceUsd": "0.008",
+          "asset": "USDC",
+          "network": "eip155:8453",
+          "description": "Self-verified EN 16931 / Peppol / XRechnung UBL 2.1 XML generation"
+        }
+      ]
+    }
+  ]
+}

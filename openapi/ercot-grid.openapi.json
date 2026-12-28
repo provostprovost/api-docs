@@ -1,0 +1,1105 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ERCOT Texas Grid Telemetry, LMP Prices & GIS Queue API",
+    "version": "0.1.0",
+    "description": "Independently verified real-time Texas ERCOT power grid telemetry (frequency, demand, PRC reserves, fuel mix, battery storage), 5-min Hub/Load Zone LMP prices with curtailment alerts, hourly supply/demand forecast, and searchable monthly GIS Generator Interconnection Queue (1,700+ Solar/Wind/BESS projects)."
+  },
+  "components": {
+    "schemas": {},
+    "parameters": {}
+  },
+  "paths": {
+    "/v1/grid/snapshot": {
+      "get": {
+        "summary": "Live Texas ERCOT grid telemetry snapshot",
+        "description": "Returns verified real-time ERCOT frequency (Hz), system inertia, actual demand, total capacity, PRC reserves, EEA alert state, live fuel mix (Solar/Wind/Gas/Nuclear/Coal/Storage), and battery storage charging/discharging telemetry.",
+        "responses": {
+          "200": {
+            "description": "Verified real-time ERCOT grid telemetry snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "grid": {
+                      "type": "string",
+                      "enum": [
+                        "ERCOT"
+                      ]
+                    },
+                    "fetchedAt": {
+                      "type": "string"
+                    },
+                    "cached": {
+                      "type": "boolean"
+                    },
+                    "sourceTimestamps": {
+                      "type": "object",
+                      "properties": {
+                        "prc": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "fuelMix": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "energyStorage": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "supplyDemand": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "prc",
+                        "fuelMix",
+                        "energyStorage",
+                        "supplyDemand"
+                      ]
+                    },
+                    "gridCondition": {
+                      "type": "object",
+                      "properties": {
+                        "state": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "eeaLevel": {
+                          "type": "integer"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "prcReservesMw": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "state",
+                        "title",
+                        "eeaLevel",
+                        "note",
+                        "prcReservesMw"
+                      ]
+                    },
+                    "system": {
+                      "type": "object",
+                      "properties": {
+                        "frequencyHz": {
+                          "type": "number"
+                        },
+                        "actualDemandMw": {
+                          "type": "number"
+                        },
+                        "netLoadMw": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "totalCapacityMw": {
+                          "type": "number"
+                        },
+                        "reserveMarginPct": {
+                          "type": "number"
+                        },
+                        "windOutputMw": {
+                          "type": "number"
+                        },
+                        "solarOutputMw": {
+                          "type": "number"
+                        },
+                        "renewableSharePct": {
+                          "type": "number"
+                        },
+                        "systemInertiaMws": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "baalExceedanceMinutes": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "frequencyHz",
+                        "actualDemandMw",
+                        "netLoadMw",
+                        "totalCapacityMw",
+                        "reserveMarginPct",
+                        "windOutputMw",
+                        "solarOutputMw",
+                        "renewableSharePct",
+                        "systemInertiaMws",
+                        "baalExceedanceMinutes"
+                      ]
+                    },
+                    "batteryStorage": {
+                      "type": "object",
+                      "properties": {
+                        "chargingMw": {
+                          "type": "number"
+                        },
+                        "dischargingMw": {
+                          "type": "number"
+                        },
+                        "netOutputMw": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "chargingMw",
+                        "dischargingMw",
+                        "netOutputMw"
+                      ]
+                    },
+                    "fuelMix": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "fuel": {
+                            "type": "string"
+                          },
+                          "generationMw": {
+                            "type": "number"
+                          },
+                          "sharePct": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "fuel",
+                          "generationMw",
+                          "sharePct"
+                        ]
+                      }
+                    },
+                    "verification": {
+                      "type": "object",
+                      "properties": {
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "checksRun": {
+                          "type": "integer"
+                        },
+                        "violations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "warnings": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "passed",
+                        "checksRun",
+                        "violations",
+                        "warnings"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "grid",
+                    "fetchedAt",
+                    "cached",
+                    "sourceTimestamps",
+                    "gridCondition",
+                    "system",
+                    "batteryStorage",
+                    "fuelMix",
+                    "verification"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ERCOT upstream unavailable or failed independent data integrity check (not billed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/prices/realtime": {
+      "get": {
+        "summary": "Real-time ERCOT Hub & Load Zone LMP prices + curtailment signals",
+        "description": "Returns verified 5-minute ERCOT Hub and Load Zone LMPs + RTRDPA price adder across all 15 settlement points, negative-price & scarcity alerts, optional automated curtailment recommendations, and optional 15-minute intraday SPP history.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "settlementPoint",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "required": false,
+            "name": "curtailThresholdUsd",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "required": false,
+            "name": "include15MinHistory",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 96,
+              "default": 16
+            },
+            "required": false,
+            "name": "historyLimit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified real-time ERCOT Hub and Load Zone settlement prices",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "grid": {
+                      "type": "string",
+                      "enum": [
+                        "ERCOT"
+                      ]
+                    },
+                    "fetchedAt": {
+                      "type": "string"
+                    },
+                    "cached": {
+                      "type": "boolean"
+                    },
+                    "rtrdpaAdderUsdMwh": {
+                      "type": "number"
+                    },
+                    "curtailThresholdUsd": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {
+                        "pointCount": {
+                          "type": "integer"
+                        },
+                        "minLmpUsdMwh": {
+                          "type": "number"
+                        },
+                        "maxLmpUsdMwh": {
+                          "type": "number"
+                        },
+                        "avgHubLmpUsdMwh": {
+                          "type": "number"
+                        },
+                        "negativePriceCount": {
+                          "type": "integer"
+                        },
+                        "scarcityAlert": {
+                          "type": "boolean"
+                        },
+                        "anyCurtailRecommended": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "pointCount",
+                        "minLmpUsdMwh",
+                        "maxLmpUsdMwh",
+                        "avgHubLmpUsdMwh",
+                        "negativePriceCount",
+                        "scarcityAlert",
+                        "anyCurtailRecommended"
+                      ]
+                    },
+                    "settlementPoints": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "settlementPoint": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "hub",
+                              "load_zone",
+                              "average",
+                              "other"
+                            ]
+                          },
+                          "lmpUsdMwh": {
+                            "type": "number"
+                          },
+                          "fiveMinChangeUsdMwh": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "rtrdpaPlusLmpUsdMwh": {
+                            "type": "number"
+                          },
+                          "isNegativePrice": {
+                            "type": "boolean"
+                          },
+                          "curtailRecommended": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "settlementPoint",
+                          "type",
+                          "lmpUsdMwh",
+                          "fiveMinChangeUsdMwh",
+                          "rtrdpaPlusLmpUsdMwh",
+                          "isNegativePrice",
+                          "curtailRecommended"
+                        ]
+                      }
+                    },
+                    "intraday15MinSpp": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "operDay": {
+                            "type": "string"
+                          },
+                          "intervalEnding": {
+                            "type": "string"
+                          },
+                          "pricesUsdMwh": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "number"
+                            }
+                          }
+                        },
+                        "required": [
+                          "operDay",
+                          "intervalEnding",
+                          "pricesUsdMwh"
+                        ]
+                      }
+                    },
+                    "verification": {
+                      "type": "object",
+                      "properties": {
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "checksRun": {
+                          "type": "integer"
+                        },
+                        "violations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "warnings": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "passed",
+                        "checksRun",
+                        "violations",
+                        "warnings"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "grid",
+                    "fetchedAt",
+                    "cached",
+                    "rtrdpaAdderUsdMwh",
+                    "curtailThresholdUsd",
+                    "summary",
+                    "settlementPoints",
+                    "verification"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ERCOT price feed unavailable or failed verification (not billed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/supply-demand/forecast": {
+      "get": {
+        "summary": "ERCOT hourly supply, demand & reserve margin forecast",
+        "description": "Returns verified hourly ERCOT demand, available capacity, wind/solar/ESR capacity, reserve margin %, and tightest reserve hour detection.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 72,
+              "default": 24
+            },
+            "required": false,
+            "name": "hours",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified ERCOT supply and demand forecast",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "grid": {
+                      "type": "string",
+                      "enum": [
+                        "ERCOT"
+                      ]
+                    },
+                    "fetchedAt": {
+                      "type": "string"
+                    },
+                    "cached": {
+                      "type": "boolean"
+                    },
+                    "sourceLastUpdated": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {
+                        "pointsReturned": {
+                          "type": "integer"
+                        },
+                        "peakDemandMw": {
+                          "type": "number"
+                        },
+                        "peakDemandTimestamp": {
+                          "type": "string"
+                        },
+                        "tightestReserveMw": {
+                          "type": "number"
+                        },
+                        "tightestReservePct": {
+                          "type": "number"
+                        },
+                        "tightestReserveTimestamp": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "pointsReturned",
+                        "peakDemandMw",
+                        "peakDemandTimestamp",
+                        "tightestReserveMw",
+                        "tightestReservePct",
+                        "tightestReserveTimestamp"
+                      ]
+                    },
+                    "series": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "timestamp": {
+                            "type": "string"
+                          },
+                          "hourEnding": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "isForecast": {
+                            "type": "boolean"
+                          },
+                          "demandMw": {
+                            "type": "number"
+                          },
+                          "capacityMw": {
+                            "type": "number"
+                          },
+                          "availableCapacityMw": {
+                            "type": "number"
+                          },
+                          "reserveMarginMw": {
+                            "type": "number"
+                          },
+                          "reserveMarginPct": {
+                            "type": "number"
+                          },
+                          "windCapacityMw": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "solarCapacityMw": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "esrCapacityMw": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "timestamp",
+                          "hourEnding",
+                          "isForecast",
+                          "demandMw",
+                          "capacityMw",
+                          "availableCapacityMw",
+                          "reserveMarginMw",
+                          "reserveMarginPct",
+                          "windCapacityMw",
+                          "solarCapacityMw",
+                          "esrCapacityMw"
+                        ]
+                      }
+                    },
+                    "verification": {
+                      "type": "object",
+                      "properties": {
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "checksRun": {
+                          "type": "integer"
+                        },
+                        "violations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "warnings": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "passed",
+                        "checksRun",
+                        "violations",
+                        "warnings"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "grid",
+                    "fetchedAt",
+                    "cached",
+                    "sourceLastUpdated",
+                    "summary",
+                    "series",
+                    "verification"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ERCOT forecast unavailable or failed verification (not billed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/interconnection/queue": {
+      "get": {
+        "summary": "Search ERCOT monthly GIS Generator Interconnection Queue (1,700+ Texas projects)",
+        "description": "Queries ERCOT's latest official monthly GIS Generator Interconnection Status report (Solar, Wind, Battery Storage BESS, Gas, Nuclear) with filtering by fuel, technology, Texas county, CDR zone, developer, IA signed status, MW range, and projected COD year plus pipeline MW summaries.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "fuel",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "technology",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "county",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "zone",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "developer",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ]
+            },
+            "required": false,
+            "name": "iaSigned",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "required": false,
+            "name": "minMw",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "required": false,
+            "name": "maxMw",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 2020,
+              "maximum": 2040
+            },
+            "required": false,
+            "name": "codYear",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "default": 0
+            },
+            "required": false,
+            "name": "offset",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified searchable ERCOT GIS Generator Interconnection Queue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "grid": {
+                      "type": "string",
+                      "enum": [
+                        "ERCOT"
+                      ]
+                    },
+                    "fetchedAt": {
+                      "type": "string"
+                    },
+                    "cached": {
+                      "type": "boolean"
+                    },
+                    "report": {
+                      "type": "object",
+                      "properties": {
+                        "docId": {
+                          "type": "string"
+                        },
+                        "friendlyName": {
+                          "type": "string"
+                        },
+                        "publishDate": {
+                          "type": "string"
+                        },
+                        "totalProjectsInReport": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "docId",
+                        "friendlyName",
+                        "publishDate",
+                        "totalProjectsInReport"
+                      ]
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {
+                        "matchedProjects": {
+                          "type": "integer"
+                        },
+                        "returnedProjects": {
+                          "type": "integer"
+                        },
+                        "totalMatchedCapacityMw": {
+                          "type": "number"
+                        },
+                        "iaSignedCapacityMw": {
+                          "type": "number"
+                        },
+                        "byFuelMw": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "number"
+                          }
+                        },
+                        "byZoneMw": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "number"
+                          }
+                        },
+                        "byCodYearMw": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "required": [
+                        "matchedProjects",
+                        "returnedProjects",
+                        "totalMatchedCapacityMw",
+                        "iaSignedCapacityMw",
+                        "byFuelMw",
+                        "byZoneMw",
+                        "byCodYearMw"
+                      ]
+                    },
+                    "projects": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "inr": {
+                            "type": "string"
+                          },
+                          "projectName": {
+                            "type": "string"
+                          },
+                          "gimStudyPhase": {
+                            "type": "string"
+                          },
+                          "developer": {
+                            "type": "string"
+                          },
+                          "poiLocation": {
+                            "type": "string"
+                          },
+                          "county": {
+                            "type": "string"
+                          },
+                          "zone": {
+                            "type": "string"
+                          },
+                          "projectedCod": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "projectedCodYear": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "fuel": {
+                            "type": "string"
+                          },
+                          "technology": {
+                            "type": "string"
+                          },
+                          "capacityMw": {
+                            "type": "number"
+                          },
+                          "iaSigned": {
+                            "type": "boolean"
+                          },
+                          "iaSignedDate": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "fisApprovedDate": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "inr",
+                          "projectName",
+                          "gimStudyPhase",
+                          "developer",
+                          "poiLocation",
+                          "county",
+                          "zone",
+                          "projectedCod",
+                          "projectedCodYear",
+                          "fuel",
+                          "technology",
+                          "capacityMw",
+                          "iaSigned",
+                          "iaSignedDate",
+                          "fisApprovedDate"
+                        ]
+                      }
+                    },
+                    "verification": {
+                      "type": "object",
+                      "properties": {
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "checksRun": {
+                          "type": "integer"
+                        },
+                        "violations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "warnings": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "passed",
+                        "checksRun",
+                        "violations",
+                        "warnings"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "grid",
+                    "fetchedAt",
+                    "cached",
+                    "report",
+                    "summary",
+                    "projects",
+                    "verification"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ERCOT GIS report unavailable or failed integrity verification (not billed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {},
+  "servers": [
+    {
+      "url": "https://ercot-grid-qiq6z4e5yq-vp.a.run.app",
+      "description": "Production Cloud Run endpoint"
+    }
+  ]
+}

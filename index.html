@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deterministic Developer &amp; Agent APIs — Pack3D, EU E-Invoice, ERCOT Grid</title>
+  <meta name="description" content="Verified zero-storage developer REST APIs and native MCP servers: 3D Bin Packing & Cartonization, EU EN 16931 / XRechnung / Peppol E-Invoice Validator, and Texas ERCOT Power Grid Telemetry & GIS Interconnection Queue." />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; max-width: 860px; margin: 48px auto; padding: 0 20px; color: #0f172a; line-height: 1.6; }
+    code, pre { background: #f1f5f9; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, monospace; }
+    code { padding: 2px 6px; }
+    pre { padding: 14px; overflow-x: auto; }
+    .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-right: 6px; margin-bottom: 6px; }
+    .card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 24px; margin: 20px 0; }
+    .card-header { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+    .card-header img { width: 48px; height: 48px; border-radius: 10px; }
+    .card-header h2 { margin: 0; font-size: 20px; }
+    .links { margin-top: 12px; display: flex; gap: 14px; flex-wrap: wrap; font-weight: 600; }
+    footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 14px; color: #475569; }
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>Deterministic Developer &amp; Agent APIs</h1>
+  <p>
+    <span class="badge">OpenAPI 3.1</span>
+    <span class="badge">MCP Streamable HTTP</span>
+    <span class="badge">Independently Verified Before Billing</span>
+    <span class="badge">Zero Payload Storage</span>
+  </p>
+
+  <div class="card">
+    <div class="card-header">
+      <img src="./assets/pack3d-logo.png" alt="Pack3D API Logo" />
+      <h2>1. Pack3D — Verified 3D Cartonization &amp; Bin Packing API</h2>
+    </div>
+    <p>
+      Deterministic 3D bin-packing, multi-box cartonization, inner vs. outer carrier DIM-weight optimization (UPS, FedEx, USPS, DHL), center of gravity, and isometric SVG packing diagrams. Every response passes an independent geometric verifier before delivery.
+    </p>
+    <ul>
+      <li><code>POST /v1/pack</code> — Solve 3D cartonization (JSON placements, fill ratio, DIM weight, CoG, optional inline SVG).</li>
+      <li><code>POST /v1/pack/svg</code> — Returns an <code>image/svg+xml</code> step-by-step isometric diagram for Box #1.</li>
+      <li><code>POST /v1/dim-weight</code> — Carrier dimensional vs. actual billable weight calculation.</li>
+      <li><code>POST /mcp</code> &middot; <a href="./openapi/pack3d.openapi.json">OpenAPI 3.1 Spec</a></li>
+    </ul>
+    <div class="links">
+      <a href="./pack3d/">Visual Showcase &amp; SVG Output &rarr;</a>
+      <a href="https://apify.com/provost/pack3d-cartonization-solver">Apify Store &rarr;</a>
+      <a href="https://rapidapi.com/BrianProvost/api/pack3d-cartonization-3d-bin-packing2">RapidAPI Hub &rarr;</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <img src="./assets/einvoice-logo.png" alt="EU E-Invoice API Logo" />
+      <h2>2. EU E-Invoice — EN 16931 / XRechnung 3.0 / Peppol BIS 3.0 / Factur-X API</h2>
+    </div>
+    <p>
+      Stateless, zero-storage validator, canonical JSON parser, and self-verified UBL 2.1 XML generator for European B2B e-invoicing mandates (hosted in Frankfurt <code>europe-west3</code>). Supports UBL 2.1 XML, UN/CEFACT CII XML, and in-memory hybrid Factur-X / ZUGFeRD PDF/A-3 extraction.
+    </p>
+    <ul>
+      <li><code>POST /v1/validate</code> — Validate XML or base64 Factur-X PDF against EN 16931, Peppol BIS 3.0, XRechnung 3.0 (<code>BR-DE-*</code> + ISO 13616 IBAN Mod-97), and Factur-X rules with actionable fix hints.</li>
+      <li><code>POST /v1/generate/ubl</code> — Generate &amp; self-verify compliant UBL 2.1 XML from JSON.</li>
+      <li><code>POST /mcp</code> &middot; <a href="./openapi/einvoice.openapi.json">OpenAPI 3.1 Spec</a></li>
+    </ul>
+    <div class="links">
+      <a href="./einvoice/">Visual Showcase &amp; Rule Coverage &rarr;</a>
+      <a href="https://apify.com/provost/eu-einvoice-en16931-validator">Apify Store &rarr;</a>
+      <a href="https://rapidapi.com/BrianProvost/api/eu-e-invoice-en-16931-validator-ubl-generator">RapidAPI Hub &rarr;</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <img src="./assets/ercot-grid-logo.png" alt="ERCOT Grid API Logo" />
+      <h2>3. ERCOT Texas Grid Telemetry, LMP Prices &amp; GIS Queue API</h2>
+    </div>
+    <p>
+      Verified real-time Texas ERCOT power grid telemetry (frequency Hz, inertia, demand, PRC reserves, EEA status, Solar/Wind/Gas/Nuclear fuel mix, battery storage), 5-min Hub &amp; Load Zone LMP settlement prices with automated curtailment alerts, hourly supply/demand forecast, and searchable monthly GIS Generator Interconnection Queue (1,667+ planned Solar/Wind/BESS projects).
+    </p>
+    <ul>
+      <li><code>GET /v1/grid/snapshot</code> — Unified live Texas grid conditions, reserves, fuel mix &amp; battery storage.</li>
+      <li><code>GET /v1/prices/realtime</code> — All 15 Hub/Load Zone 5-min LMPs, RTRDPA adder, curtailment trigger &amp; 15-min history.</li>
+      <li><code>GET /v1/supply-demand/forecast</code> — Hourly demand, capacity, reserve margin % &amp; tightest reserve hour.</li>
+      <li><code>GET /v1/interconnection/queue</code> — Filterable monthly GIS queue + aggregate MW pipeline rollups.</li>
+      <li><code>POST /mcp</code> &middot; <a href="./openapi/ercot-grid.openapi.json">OpenAPI 3.1 Spec</a></li>
+    </ul>
+    <div class="links">
+      <a href="./ercot-grid/">Visual Showcase &amp; Live Metrics &rarr;</a>
+      <a href="https://apify.com/provost/ercot-texas-grid-telemetry-api">Apify Store &rarr;</a>
+      <a href="https://rapidapi.com/BrianProvost/api/ercot-texas-grid-telemetry-lmp-prices-gis-queue">RapidAPI Hub &rarr;</a>
+    </div>
+  </div>
+
+  <h2>AI &amp; Automation Disclosure</h2>
+  <p>These services are engineered and maintained with AI assistance, backed by deterministic algorithms and automated independent verification before every billable response.</p>
+
+  <footer>
+    <a href="./privacy/">Privacy (Zero-Storage Policy)</a> &middot;
+    <a href="./terms/">Terms &amp; Automatic Refunds</a> &middot;
+    <a href="./.well-known/x402.json">x402 Discovery</a>
+  </footer>
+</body>
+</html>

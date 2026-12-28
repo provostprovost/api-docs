@@ -1,0 +1,1524 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "EU E-Invoice Validator & Generator API",
+    "version": "0.1.0",
+    "description": "Stateless, zero-payload-storage validator, parser, and UBL 2.1 generator for European B2B e-invoicing: EN 16931, Peppol BIS Billing 3.0, Germany XRechnung 3.0, and Factur-X / ZUGFeRD hybrid PDF/A-3. Designed for Frankfurt EU hosting."
+  },
+  "components": {
+    "schemas": {},
+    "parameters": {}
+  },
+  "paths": {
+    "/v1/validate": {
+      "post": {
+        "summary": "Validate & parse EU B2B e-invoice (EN 16931, Peppol BIS 3.0, XRechnung 3.0, Factur-X PDF)",
+        "description": "Stateless, zero-storage validation of UBL 2.1 XML, UN/CEFACT CII XML, or base64 hybrid Factur-X/ZUGFeRD PDF/A-3 invoices. Returns rule-level fatal/warning findings with fix hints plus canonical BT-1..BT-160 JSON.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "xml": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 200000
+                  },
+                  "pdfBase64": {
+                    "type": "string",
+                    "minLength": 20,
+                    "maxLength": 340000
+                  },
+                  "profile": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "en16931",
+                      "peppol_bis_3",
+                      "xrechnung_3",
+                      "factur_x"
+                    ],
+                    "default": "auto"
+                  },
+                  "includeParsedInvoice": {
+                    "type": "boolean",
+                    "default": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validation report and optional canonical EN 16931 invoice extract",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "valid": {
+                      "type": "boolean"
+                    },
+                    "detectedSyntax": {
+                      "type": "string",
+                      "enum": [
+                        "UBL_INVOICE",
+                        "UBL_CREDIT_NOTE",
+                        "CII",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "detectedProfile": {
+                      "type": "string",
+                      "enum": [
+                        "en16931",
+                        "peppol_bis_3",
+                        "xrechnung_3",
+                        "factur_x",
+                        "unknown"
+                      ]
+                    },
+                    "profileEvaluated": {
+                      "type": "string",
+                      "enum": [
+                        "en16931",
+                        "peppol_bis_3",
+                        "xrechnung_3",
+                        "factur_x"
+                      ]
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {
+                        "fatalCount": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "warningCount": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "rulesChecked": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "durationMs": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "fatalCount",
+                        "warningCount",
+                        "rulesChecked",
+                        "durationMs"
+                      ]
+                    },
+                    "findings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "ruleId": {
+                            "type": "string"
+                          },
+                          "severity": {
+                            "type": "string",
+                            "enum": [
+                              "fatal",
+                              "warning"
+                            ]
+                          },
+                          "standard": {
+                            "type": "string",
+                            "enum": [
+                              "SYNTAX",
+                              "EN16931",
+                              "PEPPOL_BIS_3",
+                              "XRECHNUNG_3",
+                              "FACTUR_X"
+                            ]
+                          },
+                          "businessTerm": {
+                            "type": "string"
+                          },
+                          "xpathHint": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "suggestedFix": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "ruleId",
+                          "severity",
+                          "standard",
+                          "message",
+                          "suggestedFix"
+                        ]
+                      }
+                    },
+                    "invoice": {
+                      "type": "object",
+                      "properties": {
+                        "syntax": {
+                          "type": "string",
+                          "enum": [
+                            "UBL_INVOICE",
+                            "UBL_CREDIT_NOTE",
+                            "CII",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "extractedFromPdf": {
+                          "type": "boolean"
+                        },
+                        "embeddedFileName": {
+                          "type": "string"
+                        },
+                        "customizationId": {
+                          "type": "string"
+                        },
+                        "profileId": {
+                          "type": "string"
+                        },
+                        "invoiceNumber": {
+                          "type": "string"
+                        },
+                        "issueDate": {
+                          "type": "string"
+                        },
+                        "dueDate": {
+                          "type": "string"
+                        },
+                        "typeCode": {
+                          "type": "string"
+                        },
+                        "currencyCode": {
+                          "type": "string"
+                        },
+                        "buyerReference": {
+                          "type": "string"
+                        },
+                        "orderReference": {
+                          "type": "string"
+                        },
+                        "seller": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "vatId": {
+                              "type": "string"
+                            },
+                            "taxRegistrationId": {
+                              "type": "string"
+                            },
+                            "legalId": {
+                              "type": "string"
+                            },
+                            "legalIdScheme": {
+                              "type": "string"
+                            },
+                            "countryCode": {
+                              "type": "string"
+                            },
+                            "city": {
+                              "type": "string"
+                            },
+                            "postalCode": {
+                              "type": "string"
+                            },
+                            "endpointId": {
+                              "type": "string"
+                            },
+                            "endpointScheme": {
+                              "type": "string"
+                            },
+                            "contactName": {
+                              "type": "string"
+                            },
+                            "contactPhone": {
+                              "type": "string"
+                            },
+                            "contactEmail": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "buyer": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "vatId": {
+                              "type": "string"
+                            },
+                            "countryCode": {
+                              "type": "string"
+                            },
+                            "city": {
+                              "type": "string"
+                            },
+                            "postalCode": {
+                              "type": "string"
+                            },
+                            "endpointId": {
+                              "type": "string"
+                            },
+                            "endpointScheme": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "paymentMeans": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "typeCode": {
+                                "type": "string"
+                              },
+                              "iban": {
+                                "type": "string"
+                              },
+                              "bic": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "totals": {
+                          "type": "object",
+                          "properties": {
+                            "lineExtensionAmount": {
+                              "type": "number"
+                            },
+                            "allowanceTotalAmount": {
+                              "type": "number"
+                            },
+                            "chargeTotalAmount": {
+                              "type": "number"
+                            },
+                            "taxExclusiveAmount": {
+                              "type": "number"
+                            },
+                            "taxAmount": {
+                              "type": "number"
+                            },
+                            "taxInclusiveAmount": {
+                              "type": "number"
+                            },
+                            "prepaidAmount": {
+                              "type": "number"
+                            },
+                            "roundingAmount": {
+                              "type": "number"
+                            },
+                            "payableAmount": {
+                              "type": "number"
+                            }
+                          }
+                        },
+                        "taxSubtotals": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "taxableAmount": {
+                                "type": "number"
+                              },
+                              "taxAmount": {
+                                "type": "number"
+                              },
+                              "categoryCode": {
+                                "type": "string"
+                              },
+                              "percent": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "taxableAmount",
+                              "taxAmount"
+                            ]
+                          }
+                        },
+                        "lines": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": "number"
+                              },
+                              "unitCode": {
+                                "type": "string"
+                              },
+                              "unitPrice": {
+                                "type": "number"
+                              },
+                              "lineExtensionAmount": {
+                                "type": "number"
+                              },
+                              "vatCategoryCode": {
+                                "type": "string"
+                              },
+                              "vatRate": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "quantity",
+                              "lineExtensionAmount"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "syntax",
+                        "extractedFromPdf",
+                        "seller",
+                        "buyer",
+                        "paymentMeans",
+                        "totals",
+                        "taxSubtotals",
+                        "lines"
+                      ]
+                    },
+                    "engine": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "statelessZeroStorage": {
+                          "type": "boolean"
+                        },
+                        "note": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "statelessZeroStorage",
+                        "note"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "valid",
+                    "detectedSyntax",
+                    "detectedProfile",
+                    "profileEvaluated",
+                    "summary",
+                    "findings",
+                    "engine"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/generate/ubl": {
+      "post": {
+        "summary": "Generate a self-validated EN 16931 / Peppol BIS 3.0 / XRechnung 3.0 UBL 2.1 XML invoice",
+        "description": "Converts clean JSON into a UBL 2.1 XML invoice and runs the validator on the generated XML before returning. Returns 422 (and never bills) if caller omitted profile-mandatory fields (e.g. XRechnung Leitweg-ID or Seller Contact).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "profile": {
+                    "type": "string",
+                    "enum": [
+                      "en16931",
+                      "peppol_bis_3",
+                      "xrechnung_3"
+                    ],
+                    "default": "xrechnung_3"
+                  },
+                  "invoiceNumber": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "example": "INV-2027-0042"
+                  },
+                  "issueDate": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "example": "2027-01-05"
+                  },
+                  "dueDate": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "example": "2027-02-04"
+                  },
+                  "typeCode": {
+                    "type": "string",
+                    "enum": [
+                      "380",
+                      "381",
+                      "384",
+                      "389"
+                    ],
+                    "default": "380"
+                  },
+                  "currencyCode": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$",
+                    "default": "EUR"
+                  },
+                  "buyerReference": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "example": "991-12345-67"
+                  },
+                  "orderReference": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "seller": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "vatId": {
+                        "type": "string",
+                        "minLength": 4,
+                        "maxLength": 32
+                      },
+                      "street": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "city": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      },
+                      "postalCode": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                      },
+                      "countryCode": {
+                        "type": "string",
+                        "pattern": "^[A-Z]{2}$"
+                      },
+                      "endpointId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "endpointScheme": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16,
+                        "default": "EM"
+                      },
+                      "contactName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "contactPhone": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 40
+                      },
+                      "contactEmail": {
+                        "type": "string",
+                        "format": "email"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "vatId",
+                      "street",
+                      "city",
+                      "postalCode",
+                      "countryCode"
+                    ]
+                  },
+                  "buyer": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "vatId": {
+                        "type": "string",
+                        "minLength": 4,
+                        "maxLength": 32
+                      },
+                      "street": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "city": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      },
+                      "postalCode": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                      },
+                      "countryCode": {
+                        "type": "string",
+                        "pattern": "^[A-Z]{2}$"
+                      },
+                      "endpointId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "endpointScheme": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16,
+                        "default": "EM"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "street",
+                      "city",
+                      "postalCode",
+                      "countryCode"
+                    ]
+                  },
+                  "payment": {
+                    "type": "object",
+                    "properties": {
+                      "typeCode": {
+                        "type": "string",
+                        "default": "58"
+                      },
+                      "iban": {
+                        "type": "string",
+                        "minLength": 15,
+                        "maxLength": 34
+                      },
+                      "bic": {
+                        "type": "string",
+                        "minLength": 8,
+                        "maxLength": 11
+                      }
+                    },
+                    "required": [
+                      "iban"
+                    ]
+                  },
+                  "lines": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 32
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "quantity": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "unitCode": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 10,
+                          "default": "C62"
+                        },
+                        "unitPrice": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "vatCategoryCode": {
+                          "type": "string",
+                          "enum": [
+                            "S",
+                            "Z",
+                            "E",
+                            "AE",
+                            "K",
+                            "G",
+                            "O"
+                          ],
+                          "default": "S"
+                        },
+                        "vatRate": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100,
+                          "default": 19
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "quantity",
+                        "unitPrice"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 200
+                  }
+                },
+                "required": [
+                  "invoiceNumber",
+                  "issueDate",
+                  "seller",
+                  "buyer",
+                  "lines"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Generated and self-verified UBL 2.1 XML invoice",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "profile": {
+                      "type": "string",
+                      "enum": [
+                        "en16931",
+                        "peppol_bis_3",
+                        "xrechnung_3"
+                      ]
+                    },
+                    "xml": {
+                      "type": "string"
+                    },
+                    "validation": {
+                      "type": "object",
+                      "properties": {
+                        "valid": {
+                          "type": "boolean"
+                        },
+                        "detectedSyntax": {
+                          "type": "string",
+                          "enum": [
+                            "UBL_INVOICE",
+                            "UBL_CREDIT_NOTE",
+                            "CII",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "detectedProfile": {
+                          "type": "string",
+                          "enum": [
+                            "en16931",
+                            "peppol_bis_3",
+                            "xrechnung_3",
+                            "factur_x",
+                            "unknown"
+                          ]
+                        },
+                        "profileEvaluated": {
+                          "type": "string",
+                          "enum": [
+                            "en16931",
+                            "peppol_bis_3",
+                            "xrechnung_3",
+                            "factur_x"
+                          ]
+                        },
+                        "summary": {
+                          "type": "object",
+                          "properties": {
+                            "fatalCount": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "warningCount": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "rulesChecked": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "durationMs": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "fatalCount",
+                            "warningCount",
+                            "rulesChecked",
+                            "durationMs"
+                          ]
+                        },
+                        "findings": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "ruleId": {
+                                "type": "string"
+                              },
+                              "severity": {
+                                "type": "string",
+                                "enum": [
+                                  "fatal",
+                                  "warning"
+                                ]
+                              },
+                              "standard": {
+                                "type": "string",
+                                "enum": [
+                                  "SYNTAX",
+                                  "EN16931",
+                                  "PEPPOL_BIS_3",
+                                  "XRECHNUNG_3",
+                                  "FACTUR_X"
+                                ]
+                              },
+                              "businessTerm": {
+                                "type": "string"
+                              },
+                              "xpathHint": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "suggestedFix": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "ruleId",
+                              "severity",
+                              "standard",
+                              "message",
+                              "suggestedFix"
+                            ]
+                          }
+                        },
+                        "invoice": {
+                          "type": "object",
+                          "properties": {
+                            "syntax": {
+                              "type": "string",
+                              "enum": [
+                                "UBL_INVOICE",
+                                "UBL_CREDIT_NOTE",
+                                "CII",
+                                "UNKNOWN"
+                              ]
+                            },
+                            "extractedFromPdf": {
+                              "type": "boolean"
+                            },
+                            "embeddedFileName": {
+                              "type": "string"
+                            },
+                            "customizationId": {
+                              "type": "string"
+                            },
+                            "profileId": {
+                              "type": "string"
+                            },
+                            "invoiceNumber": {
+                              "type": "string"
+                            },
+                            "issueDate": {
+                              "type": "string"
+                            },
+                            "dueDate": {
+                              "type": "string"
+                            },
+                            "typeCode": {
+                              "type": "string"
+                            },
+                            "currencyCode": {
+                              "type": "string"
+                            },
+                            "buyerReference": {
+                              "type": "string"
+                            },
+                            "orderReference": {
+                              "type": "string"
+                            },
+                            "seller": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "vatId": {
+                                  "type": "string"
+                                },
+                                "taxRegistrationId": {
+                                  "type": "string"
+                                },
+                                "legalId": {
+                                  "type": "string"
+                                },
+                                "legalIdScheme": {
+                                  "type": "string"
+                                },
+                                "countryCode": {
+                                  "type": "string"
+                                },
+                                "city": {
+                                  "type": "string"
+                                },
+                                "postalCode": {
+                                  "type": "string"
+                                },
+                                "endpointId": {
+                                  "type": "string"
+                                },
+                                "endpointScheme": {
+                                  "type": "string"
+                                },
+                                "contactName": {
+                                  "type": "string"
+                                },
+                                "contactPhone": {
+                                  "type": "string"
+                                },
+                                "contactEmail": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "buyer": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "vatId": {
+                                  "type": "string"
+                                },
+                                "countryCode": {
+                                  "type": "string"
+                                },
+                                "city": {
+                                  "type": "string"
+                                },
+                                "postalCode": {
+                                  "type": "string"
+                                },
+                                "endpointId": {
+                                  "type": "string"
+                                },
+                                "endpointScheme": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "paymentMeans": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "typeCode": {
+                                    "type": "string"
+                                  },
+                                  "iban": {
+                                    "type": "string"
+                                  },
+                                  "bic": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            },
+                            "totals": {
+                              "type": "object",
+                              "properties": {
+                                "lineExtensionAmount": {
+                                  "type": "number"
+                                },
+                                "allowanceTotalAmount": {
+                                  "type": "number"
+                                },
+                                "chargeTotalAmount": {
+                                  "type": "number"
+                                },
+                                "taxExclusiveAmount": {
+                                  "type": "number"
+                                },
+                                "taxAmount": {
+                                  "type": "number"
+                                },
+                                "taxInclusiveAmount": {
+                                  "type": "number"
+                                },
+                                "prepaidAmount": {
+                                  "type": "number"
+                                },
+                                "roundingAmount": {
+                                  "type": "number"
+                                },
+                                "payableAmount": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "taxSubtotals": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "taxableAmount": {
+                                    "type": "number"
+                                  },
+                                  "taxAmount": {
+                                    "type": "number"
+                                  },
+                                  "categoryCode": {
+                                    "type": "string"
+                                  },
+                                  "percent": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "taxableAmount",
+                                  "taxAmount"
+                                ]
+                              }
+                            },
+                            "lines": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "quantity": {
+                                    "type": "number"
+                                  },
+                                  "unitCode": {
+                                    "type": "string"
+                                  },
+                                  "unitPrice": {
+                                    "type": "number"
+                                  },
+                                  "lineExtensionAmount": {
+                                    "type": "number"
+                                  },
+                                  "vatCategoryCode": {
+                                    "type": "string"
+                                  },
+                                  "vatRate": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "quantity",
+                                  "lineExtensionAmount"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "syntax",
+                            "extractedFromPdf",
+                            "seller",
+                            "buyer",
+                            "paymentMeans",
+                            "totals",
+                            "taxSubtotals",
+                            "lines"
+                          ]
+                        },
+                        "engine": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "statelessZeroStorage": {
+                              "type": "boolean"
+                            },
+                            "note": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "statelessZeroStorage",
+                            "note"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "valid",
+                        "detectedSyntax",
+                        "detectedProfile",
+                        "profileEvaluated",
+                        "summary",
+                        "findings",
+                        "engine"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "profile",
+                    "xml",
+                    "validation"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Generated XML did not satisfy target profile requirements (not billed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "validation": {
+                      "type": "object",
+                      "properties": {
+                        "valid": {
+                          "type": "boolean"
+                        },
+                        "detectedSyntax": {
+                          "type": "string",
+                          "enum": [
+                            "UBL_INVOICE",
+                            "UBL_CREDIT_NOTE",
+                            "CII",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "detectedProfile": {
+                          "type": "string",
+                          "enum": [
+                            "en16931",
+                            "peppol_bis_3",
+                            "xrechnung_3",
+                            "factur_x",
+                            "unknown"
+                          ]
+                        },
+                        "profileEvaluated": {
+                          "type": "string",
+                          "enum": [
+                            "en16931",
+                            "peppol_bis_3",
+                            "xrechnung_3",
+                            "factur_x"
+                          ]
+                        },
+                        "summary": {
+                          "type": "object",
+                          "properties": {
+                            "fatalCount": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "warningCount": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "rulesChecked": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "durationMs": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "fatalCount",
+                            "warningCount",
+                            "rulesChecked",
+                            "durationMs"
+                          ]
+                        },
+                        "findings": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "ruleId": {
+                                "type": "string"
+                              },
+                              "severity": {
+                                "type": "string",
+                                "enum": [
+                                  "fatal",
+                                  "warning"
+                                ]
+                              },
+                              "standard": {
+                                "type": "string",
+                                "enum": [
+                                  "SYNTAX",
+                                  "EN16931",
+                                  "PEPPOL_BIS_3",
+                                  "XRECHNUNG_3",
+                                  "FACTUR_X"
+                                ]
+                              },
+                              "businessTerm": {
+                                "type": "string"
+                              },
+                              "xpathHint": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "suggestedFix": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "ruleId",
+                              "severity",
+                              "standard",
+                              "message",
+                              "suggestedFix"
+                            ]
+                          }
+                        },
+                        "invoice": {
+                          "type": "object",
+                          "properties": {
+                            "syntax": {
+                              "type": "string",
+                              "enum": [
+                                "UBL_INVOICE",
+                                "UBL_CREDIT_NOTE",
+                                "CII",
+                                "UNKNOWN"
+                              ]
+                            },
+                            "extractedFromPdf": {
+                              "type": "boolean"
+                            },
+                            "embeddedFileName": {
+                              "type": "string"
+                            },
+                            "customizationId": {
+                              "type": "string"
+                            },
+                            "profileId": {
+                              "type": "string"
+                            },
+                            "invoiceNumber": {
+                              "type": "string"
+                            },
+                            "issueDate": {
+                              "type": "string"
+                            },
+                            "dueDate": {
+                              "type": "string"
+                            },
+                            "typeCode": {
+                              "type": "string"
+                            },
+                            "currencyCode": {
+                              "type": "string"
+                            },
+                            "buyerReference": {
+                              "type": "string"
+                            },
+                            "orderReference": {
+                              "type": "string"
+                            },
+                            "seller": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "vatId": {
+                                  "type": "string"
+                                },
+                                "taxRegistrationId": {
+                                  "type": "string"
+                                },
+                                "legalId": {
+                                  "type": "string"
+                                },
+                                "legalIdScheme": {
+                                  "type": "string"
+                                },
+                                "countryCode": {
+                                  "type": "string"
+                                },
+                                "city": {
+                                  "type": "string"
+                                },
+                                "postalCode": {
+                                  "type": "string"
+                                },
+                                "endpointId": {
+                                  "type": "string"
+                                },
+                                "endpointScheme": {
+                                  "type": "string"
+                                },
+                                "contactName": {
+                                  "type": "string"
+                                },
+                                "contactPhone": {
+                                  "type": "string"
+                                },
+                                "contactEmail": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "buyer": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "vatId": {
+                                  "type": "string"
+                                },
+                                "countryCode": {
+                                  "type": "string"
+                                },
+                                "city": {
+                                  "type": "string"
+                                },
+                                "postalCode": {
+                                  "type": "string"
+                                },
+                                "endpointId": {
+                                  "type": "string"
+                                },
+                                "endpointScheme": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "paymentMeans": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "typeCode": {
+                                    "type": "string"
+                                  },
+                                  "iban": {
+                                    "type": "string"
+                                  },
+                                  "bic": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            },
+                            "totals": {
+                              "type": "object",
+                              "properties": {
+                                "lineExtensionAmount": {
+                                  "type": "number"
+                                },
+                                "allowanceTotalAmount": {
+                                  "type": "number"
+                                },
+                                "chargeTotalAmount": {
+                                  "type": "number"
+                                },
+                                "taxExclusiveAmount": {
+                                  "type": "number"
+                                },
+                                "taxAmount": {
+                                  "type": "number"
+                                },
+                                "taxInclusiveAmount": {
+                                  "type": "number"
+                                },
+                                "prepaidAmount": {
+                                  "type": "number"
+                                },
+                                "roundingAmount": {
+                                  "type": "number"
+                                },
+                                "payableAmount": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "taxSubtotals": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "taxableAmount": {
+                                    "type": "number"
+                                  },
+                                  "taxAmount": {
+                                    "type": "number"
+                                  },
+                                  "categoryCode": {
+                                    "type": "string"
+                                  },
+                                  "percent": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "taxableAmount",
+                                  "taxAmount"
+                                ]
+                              }
+                            },
+                            "lines": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "quantity": {
+                                    "type": "number"
+                                  },
+                                  "unitCode": {
+                                    "type": "string"
+                                  },
+                                  "unitPrice": {
+                                    "type": "number"
+                                  },
+                                  "lineExtensionAmount": {
+                                    "type": "number"
+                                  },
+                                  "vatCategoryCode": {
+                                    "type": "string"
+                                  },
+                                  "vatRate": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "quantity",
+                                  "lineExtensionAmount"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "syntax",
+                            "extractedFromPdf",
+                            "seller",
+                            "buyer",
+                            "paymentMeans",
+                            "totals",
+                            "taxSubtotals",
+                            "lines"
+                          ]
+                        },
+                        "engine": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "statelessZeroStorage": {
+                              "type": "boolean"
+                            },
+                            "note": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "statelessZeroStorage",
+                            "note"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "valid",
+                        "detectedSyntax",
+                        "detectedProfile",
+                        "profileEvaluated",
+                        "summary",
+                        "findings",
+                        "engine"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message",
+                    "validation"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {},
+  "servers": [
+    {
+      "url": "https://einvoice-qiq6z4e5yq-ey.a.run.app",
+      "description": "Production Cloud Run endpoint"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pack3D — Verified 3D Bin Packing, Cartonization &amp; Isometric SVG API</title>
+  <meta name="description" content="Deterministic 3D bin-packing, multi-box shipping cartonization, UPS/FedEx/USPS DIM weight optimization, and isometric SVG packing diagrams with independent geometric verification and MCP." />
+  <style>
+    :root { --bg: #0b1120; --card: #111827; --border: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --green: #34d399; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 40px 20px 64px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; font-size: 14px; }
+    .nav a { color: var(--muted); text-decoration: none; margin-right: 16px; }
+    .nav a:hover { color: var(--text); }
+    .hero { display: flex; gap: 20px; align-items: center; margin-bottom: 24px; }
+    .hero img { width: 72px; height: 72px; border-radius: 16px; border: 1px solid var(--border); }
+    h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; }
+    .sub { color: var(--muted); margin: 0; font-size: 16px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 32px; }
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 14px; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 24px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--accent); }
+    .svg-box { background: #ffffff; border-radius: 12px; padding: 16px; margin: 24px 0; text-align: center; }
+    .svg-box img { max-width: 100%; height: auto; border-radius: 8px; }
+    .svg-caption { color: #334155; font-size: 13px; margin-top: 8px; }
+    pre { background: #020617; border: 1px solid var(--border); border-radius: 10px; padding: 16px; overflow-x: auto; font-size: 13px; color: #e2e8f0; }
+    code { font-family: ui-monospace, SFMono-Regular, monospace; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .pill { display: inline-block; background: rgba(52, 211, 153, 0.14); color: var(--green); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div>
+        <a href="../">&larr; All APIs</a>
+        <a href="../einvoice/">EU E-Invoice</a>
+        <a href="../ercot-grid/">ERCOT Grid</a>
+        <a href="../openapi/">Interactive OpenAPI</a>
+      </div>
+      <span class="pill">Zero Payload Storage</span>
+    </div>
+
+    <div class="hero">
+      <img src="../assets/pack3d-logo.png" alt="Pack3D Logo" />
+      <div>
+        <h1>Pack3D — Verified 3D Cartonization &amp; Bin Packing API</h1>
+        <p class="sub">Optimal multi-box shipping plans, UPS/FedEx/USPS DIM weight, exact 3D coordinates, and isometric SVG pack-station diagrams — independently verified before billing.</p>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://apify.com/provost/pack3d-cartonization-solver">Try on Apify Store ($0.01/solve + MCP)</a>
+      <a class="btn btn-secondary" href="https://rapidapi.com/BrianProvost/api/pack3d-cartonization-3d-bin-packing2">Subscribe on RapidAPI (Free 25/mo)</a>
+      <a class="btn btn-secondary" href="../openapi/?spec=pack3d">OpenAPI 3.1 Reference</a>
+    </div>
+
+    <div class="svg-box">
+      <img src="../assets/pack3d-sample.svg" alt="Real isometric 3D packing diagram rendered by Pack3D API" />
+      <div class="svg-caption"><strong>Actual API Output:</strong> Real isometric SVG diagram returned directly by <code>POST /v1/pack/svg</code> with step-by-step pack order, SKU colors, and container fill metrics.</div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Independent Geometric Verifier</h3>
+        <p style="margin:0;color:var(--muted);">Every solve passes a separate verifier checking <strong>0% overlap</strong>, <strong>100% bounds</strong>, gross weight limits, <code>keepUp</code> upright locks, <code>fragile</code> top-loading protection, and physical floor support before delivery or billing.</p>
+      </div>
+      <div class="card">
+        <h3>6-Way Extreme-Point + Max-Contact</h3>
+        <p style="margin:0;color:var(--muted);">Evaluates all 6 axis-aligned rotations, SKU column stacking, outer vs. inner box dimensions for carrier DIM weight (<code>139</code> UPS/FedEx, <code>166</code> USPS), and weighted 3D center of gravity in &lt;15 ms typical latency.</p>
+      </div>
+      <div class="card">
+        <h3>REST + Native MCP Server</h3>
+        <p style="margin:0;color:var(--muted);">Integrate directly into checkout/WMS microservices over JSON REST or connect AI logistics agents directly to <code>POST /mcp</code> (<code>pack3d_solve</code>, <code>pack3d_dim_weight</code>).</p>
+      </div>
+    </div>
+
+    <h2>Endpoints</h2>
+    <table>
+      <thead><tr><th>Method &amp; Path</th><th>Purpose</th><th>Output</th></tr></thead>
+      <tbody>
+        <tr><td><code>POST /v1/pack</code></td><td>Multi-box 3D cartonization &amp; cost/DIM optimization</td><td>Verified coordinates, rotations, CoG, fill ratio, optional inline SVG</td></tr>
+        <tr><td><code>POST /v1/pack/svg</code></td><td>Render isometric packing diagram for primary box</td><td>Raw <code>image/svg+xml</code> ready for pack-station UIs</td></tr>
+        <tr><td><code>POST /v1/dim-weight</code></td><td>Carrier dimensional &amp; billable weight check</td><td>Actual vs. DIM vs. billable weight JSON</td></tr>
+        <tr><td><code>POST /mcp</code></td><td>Model Context Protocol (Streamable HTTP)</td><td>JSON-RPC 2.0 tool execution for AI agents</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Quick Start (<code>curl</code>)</h2>
+    <pre><code>curl -X POST "https://provost--pack3d-cartonization-solver.apify.actor/v1/pack" \
+  -H "Authorization: Bearer YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "containers": [
+      { "id": "small", "length": 10, "width": 8, "height": 6, "maxWeight": 20, "cost": 0.90 },
+      { "id": "medium", "length": 14, "width": 12, "height": 10, "maxWeight": 40, "cost": 1.50 }
+    ],
+    "items": [
+      { "id": "widget", "length": 5, "width": 4, "height": 3, "weight": 1.2, "quantity": 4 },
+      { "id": "glass", "length": 4, "width": 4, "height": 2, "weight": 0.5, "quantity": 1, "fragile": true, "keepUp": true }
+    ],
+    "options": { "objective": "min_cost", "dimDivisor": 139, "includeSvg": true }
+  }'</code></pre>
+
+    <footer>
+      Stateless compute — zero order/SKU payload storage. Engineered with AI assistance and verified against 500-order randomized property suites and 100 provable-optimum Guillotine-Cut puzzles. &middot;
+      <a href="../privacy/">Privacy</a> &middot; <a href="../terms/">Terms</a>
+    </footer>
+  </div>
+</body>
+</html>
