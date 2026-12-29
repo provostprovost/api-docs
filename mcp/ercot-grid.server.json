@@ -1,10 +1,21 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.provostprovost/ercot-grid",
-  "title": "ERCOT Texas Power Grid Telemetry, LMP & GIS Queue MCP",
-  "description": "Verified real-time Texas ERCOT grid telemetry (frequency, demand, PRC reserves, fuel mix, battery storage), 5-min Hub/Load Zone LMPs with curtailment alerts, and searchable monthly GIS Interconnection Queue.",
+  "title": "ERCOT Texas Grid Telemetry, LMP & GIS Queue",
+  "description": "Live Texas ERCOT telemetry, 5-min Hub/LZ LMPs with curtailment alerts, and monthly GIS queue.",
   "version": "0.1.0",
   "websiteUrl": "https://provostprovost.github.io/api-docs/ercot-grid/",
+  "repository": {
+    "url": "https://github.com/provostprovost/api-docs",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://provostprovost.github.io/api-docs/assets/ercot-grid-logo.png",
+      "mimeType": "image/png",
+      "sizes": ["500x500"]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",

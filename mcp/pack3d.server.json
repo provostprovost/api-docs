@@ -1,10 +1,21 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.provostprovost/pack3d",
-  "title": "Pack3D — Verified 3D Bin Packing & Cartonization MCP",
-  "description": "Deterministic 3D bin-packing, multi-box cartonization, carrier DIM-weight optimization, and isometric SVG packing diagrams with independent geometric verification.",
+  "title": "Pack3D — Verified 3D Bin Packing & Cartonization",
+  "description": "Verified 3D bin packing, multi-box cartonization, carrier DIM weight, and isometric SVG diagrams.",
   "version": "0.1.0",
   "websiteUrl": "https://provostprovost.github.io/api-docs/pack3d/",
+  "repository": {
+    "url": "https://github.com/provostprovost/api-docs",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://provostprovost.github.io/api-docs/assets/pack3d-logo.png",
+      "mimeType": "image/png",
+      "sizes": ["500x500"]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
