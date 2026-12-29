@@ -60,8 +60,9 @@
     </div>
 
     <div class="cta-row">
-      <a class="btn btn-primary" href="../openapi/?spec=property-risk">OpenAPI 3.1 Reference</a>
-      <a class="btn btn-secondary" href="../">View Full API Catalog</a>
+      <a class="btn btn-primary" href="https://apify.com/provost/us-property-hazard-underwriting-api">Try on Apify Store ($0.005–$0.015/call + MCP)</a>
+      <a class="btn btn-secondary" href="https://rapidapi.com/BrianProvost/api/us-property-risk-fema-flood-zone-epa-superfund-hazard">Subscribe on RapidAPI (Free 40/mo)</a>
+      <a class="btn btn-secondary" href="../openapi/?spec=property-risk">OpenAPI 3.1 Reference</a>
     </div>
 
     <p style="font-size:13px;color:var(--muted);margin-bottom:8px;"><strong>Independent real-world ground-truth controls verified automatically:</strong></p>
@@ -84,6 +85,22 @@
       <div class="card">
         <h3>Verified Before Billing</h3>
         <p style="margin:0;color:var(--muted);">Every response runs an independent verifier checking coordinate bounds, FEMA flood zone validity, Census tract FIPS, non-negative counts, and required agency attributions before returning HTTP 200.</p>
+      </div>
+    </div>
+
+    <h2>Common Use Cases</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Insurtech &amp; P&amp;C Underwriting</h3>
+        <p style="margin:0;color:var(--muted);">Screen any US street address pre-quote for 100-year FEMA SFHA flood zones, BFE, wildfire percentile, hurricane/hail exposure, and 10-year seismic counts.</p>
+      </div>
+      <div class="card">
+        <h3>Proptech &amp; Real Estate Portals</h3>
+        <p style="margin:0;color:var(--muted);">Enrich property listings and investor comps with FEMA flood badges, Census Tract NRI hazard scores, and nearby EPA Superfund/Brownfields/TRI alerts.</p>
+      </div>
+      <div class="card">
+        <h3>Lending &amp; AI Due Diligence (MCP)</h3>
+        <p style="margin:0;color:var(--muted);">Automate pre-Phase-I environmental and climate-risk triage across loan portfolios or let real estate AI agents query addresses via <code>POST /mcp</code>.</p>
       </div>
     </div>
 

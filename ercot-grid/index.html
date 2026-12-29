@@ -44,7 +44,9 @@
         <a href="../">&larr; All APIs</a>
         <a href="../pack3d/">Pack3D</a>
         <a href="../einvoice/">EU E-Invoice</a>
-        <a href="../openapi/">Interactive OpenAPI</a>
+        <a href="../property-risk/">Property Risk</a>
+        <a href="../sec-edgar/">SEC EDGAR</a>
+        <a href="../openapi/?spec=ercot-grid">Interactive OpenAPI</a>
       </div>
       <span class="pill">Dallas Hosted (us-south1) &middot; Native MCP</span>
     </div>
@@ -83,6 +85,22 @@
       <div class="card">
         <h3>Searchable Monthly GIS Queue</h3>
         <p style="margin:0;color:var(--muted);">Auto-discovers and parses ERCOT's 650 KB+ monthly <code>GIS_Report_*.xlsx</code> by exact Excel column letter — filter Texas Solar, Wind, and BESS battery projects by county, zone, MW, IA signed, and COD year.</p>
+      </div>
+    </div>
+
+    <h2>Common Use Cases</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Data Center &amp; Mining Curtailment</h3>
+        <p style="margin:0;color:var(--muted);">Poll <code>/v1/prices/realtime?curtailThresholdUsd=75</code> for automated power-down signals during LMP spikes, scarcity adders, or tight PRC reserve windows.</p>
+      </div>
+      <div class="card">
+        <h3>BESS &amp; Renewable Site Research</h3>
+        <p style="margin:0;color:var(--muted);">Query the 1,667-project monthly GIS queue by county, load zone, fuel type, MW, and signed IA status to map competing Texas solar, wind, and battery pipelines.</p>
+      </div>
+      <div class="card">
+        <h3>Grid Ops &amp; AI Energy Agents</h3>
+        <p style="margin:0;color:var(--muted);">Feed live Texas frequency, reserve margins, negative West Texas prices, and 4CP peak forecasts into Slack alerts, dashboards, or MCP research agents.</p>
       </div>
     </div>
 

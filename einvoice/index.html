@@ -40,7 +40,9 @@
         <a href="../">&larr; All APIs</a>
         <a href="../pack3d/">Pack3D</a>
         <a href="../ercot-grid/">ERCOT Grid</a>
-        <a href="../openapi/">Interactive OpenAPI</a>
+        <a href="../property-risk/">Property Risk</a>
+        <a href="../sec-edgar/">SEC EDGAR</a>
+        <a href="../openapi/?spec=einvoice">Interactive OpenAPI</a>
       </div>
       <span class="pill">Frankfurt EU Hosted &middot; Zero Storage</span>
     </div>
@@ -71,6 +73,22 @@
       <div class="card">
         <h3>Self-Verified UBL 2.1 Generation</h3>
         <p style="margin:0;color:var(--muted);"><code>POST /v1/generate/ubl</code> validates its own generated XML against the requested profile before returning. Missing mandatory fields return HTTP <code>422</code> and are never billed.</p>
+      </div>
+    </div>
+
+    <h2>Common Use Cases</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>German E-Rechnung &amp; Peppol Preflight</h3>
+        <p style="margin:0;color:var(--muted);">Validate outgoing XRechnung 3.0 and Peppol BIS 3.0 XML before Access Point submission to catch missing Leitweg-IDs, bad IBAN checksums, or VAT math mismatches.</p>
+      </div>
+      <div class="card">
+        <h3>Unified AP Ingestion</h3>
+        <p style="margin:0;color:var(--muted);">Normalize incoming UBL 2.1, UN/CEFACT CII, and hybrid Factur-X/ZUGFeRD PDF/A-3 invoices into one canonical EN 16931 JSON schema without maintaining 3 parsers.</p>
+      </div>
+      <div class="card">
+        <h3>Zero-Storage SaaS Billing</h3>
+        <p style="margin:0;color:var(--muted);">Generate self-verified XRechnung/Peppol UBL 2.1 XML in Frankfurt RAM with zero invoice persistence or payload logging.</p>
       </div>
     </div>
 

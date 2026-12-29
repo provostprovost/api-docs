@@ -43,7 +43,9 @@
         <a href="../">&larr; All APIs</a>
         <a href="../einvoice/">EU E-Invoice</a>
         <a href="../ercot-grid/">ERCOT Grid</a>
-        <a href="../openapi/">Interactive OpenAPI</a>
+        <a href="../property-risk/">Property Risk</a>
+        <a href="../sec-edgar/">SEC EDGAR</a>
+        <a href="../openapi/?spec=pack3d">Interactive OpenAPI</a>
       </div>
       <span class="pill">Zero Payload Storage</span>
     </div>
@@ -79,6 +81,22 @@
       <div class="card">
         <h3>REST + Native MCP Server</h3>
         <p style="margin:0;color:var(--muted);">Integrate directly into checkout/WMS microservices over JSON REST or connect AI logistics agents directly to <code>POST /mcp</code> (<code>pack3d_solve</code>, <code>pack3d_dim_weight</code>).</p>
+      </div>
+    </div>
+
+    <h2>Common Use Cases</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>E-Commerce Checkout Rating</h3>
+        <p style="margin:0;color:var(--muted);">Predict exact multi-box dimensions &amp; DIM weight before calling UPS, FedEx, USPS, or DHL shipping rate APIs (Shopify, WooCommerce, custom carts).</p>
+      </div>
+      <div class="card">
+        <h3>3PL &amp; WMS Pack Stations</h3>
+        <p style="margin:0;color:var(--muted);">Render step-by-step color-coded isometric SVG diagrams directly on packer tablets to reduce void fill and repacking errors.</p>
+      </div>
+      <div class="card">
+        <h3>AI Logistics Agents (MCP)</h3>
+        <p style="margin:0;color:var(--muted);">Give Claude, Cursor, or LangGraph agents deterministic 3D cartonization via <code>POST /mcp</code> instead of error-prone LLM mental geometry.</p>
       </div>
     </div>
 

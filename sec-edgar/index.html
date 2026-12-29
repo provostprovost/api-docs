@@ -60,8 +60,9 @@
     </div>
 
     <div class="cta-row">
-      <a class="btn btn-primary" href="../openapi/?spec=sec-edgar">OpenAPI 3.1 Reference</a>
-      <a class="btn btn-secondary" href="../">View Full API Catalog</a>
+      <a class="btn btn-primary" href="https://apify.com/provost/sec-edgar-form4-13f-xbrl-api">Try on Apify Store ($0.004–$0.015/call + MCP)</a>
+      <a class="btn btn-secondary" href="https://rapidapi.com/BrianProvost/api/sec-edgar-api-form-4-insider-trading-13f-holdings-xbrl">Subscribe on RapidAPI (Free 75/mo)</a>
+      <a class="btn btn-secondary" href="../openapi/?spec=sec-edgar">OpenAPI 3.1 Reference</a>
     </div>
 
     <p style="font-size:13px;color:var(--muted);margin-bottom:8px;"><strong>Independent XML &amp; 10-K ground-truth checks verified directly against raw SEC filings:</strong></p>
@@ -84,6 +85,22 @@
       <div class="card">
         <h3>13F Whale Holdings &amp; QoQ Deltas</h3>
         <p style="margin:0;color:var(--muted);">Aggregates multi-manager CUSIP rows automatically from SEC 13F-HR information tables and computes quarter-over-quarter share deltas (<code>NEW</code>, <code>INCREASED</code>, <code>DECREASED</code>, <code>EXITED</code>).</p>
+      </div>
+    </div>
+
+    <h2>Common Use Cases</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Equity Screeners &amp; Quant Pipelines</h3>
+        <p style="margin:0;color:var(--muted);">Pull standardized multi-year Revenue, Net Income, Diluted EPS, Free Cash Flow, and Margins across 10,300+ US tickers without maintaining brittle GAAP XBRL tag maps.</p>
+      </div>
+      <div class="card">
+        <h3>Insider-Buying Signal Alerts</h3>
+        <p style="margin:0;color:var(--muted);">Track C-suite &amp; Director open-market Form 4 buys (<code>code: "P"</code>) with routine RSU grants and tax withholdings automatically filtered out.</p>
+      </div>
+      <div class="card">
+        <h3>13F Whale Trackers &amp; Research Agents</h3>
+        <p style="margin:0;color:var(--muted);">Monitor institutional QoQ position changes (<code>NEW</code>, <code>INCREASED</code>, <code>DECREASED</code>, <code>EXITED</code>) or connect financial AI agents directly to <code>POST /mcp</code>.</p>
       </div>
     </div>
 
