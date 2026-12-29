@@ -5,17 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Terms of Service &amp; Refund Policy</title>
   <style>
-    body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; max-width: 760px; margin: 48px auto; padding: 0 20px; color: #0f172a; line-height: 1.6; }
+    body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; max-width: 780px; margin: 48px auto; padding: 0 20px; color: #0f172a; line-height: 1.6; }
   </style>
 </head>
 <body>
   <h1>Terms of Service &amp; Refund Policy</h1>
-  <p><strong>Effective Date:</strong> December 28, 2026</p>
+  <p><strong>Effective Date:</strong> December 29, 2026</p>
   <ul>
-    <li><strong>Informational &amp; Computational Tool:</strong> Packing coordinates, carrier dimensional-weight estimates, and diagrams are deterministic computational outputs provided &ldquo;as is&rdquo; for software integration and operational convenience. Final carrier billing and physical packaging safety remain the shipper&rsquo;s responsibility.</li>
-    <li><strong>Verification Guardrail:</strong> Responses are checked by an independent geometric verifier before return. Calls that fail verification return HTTP 500 and are never intentionally charged on Pay-Per-Event rails.</li>
+    <li><strong>Informational &amp; Computational APIs (&ldquo;As Is&rdquo;):</strong> All APIs in this catalog provide deterministic computational outputs and structured normalization of public-domain or user-supplied data for software integration and decision support only:
+      <ul>
+        <li><strong>Pack3D:</strong> 3D packing coordinates, DIM-weight estimates, and diagrams are computational aids; carrier billing and physical packaging safety remain the shipper&rsquo;s responsibility.</li>
+        <li><strong>EU E-Invoice:</strong> Deterministic EN 16931 / XRechnung 3.0 / Peppol BIS 3.0 / Factur-X preflight checks; does not replace official national tax authority clearance portals, legal/tax advice, or the full Java KoSIT Schematron engine.</li>
+        <li><strong>ERCOT Grid:</strong> Operational decision-support telemetry and GIS queue normalization sourced from public <code>ercot.com</code> feeds; not official ERCOT settlement billing statements or financial trading advice.</li>
+        <li><strong>US Property Risk:</strong> Screening and underwriting enrichment sourced from public US federal APIs (Census, FEMA NFHL/NRI, EPA FRS, USGS); <strong>not</strong> an official FEMA Standard Flood Hazard Determination Form (SFHDF), legal survey, or ASTM E1527 Phase I Environmental Site Assessment.</li>
+        <li><strong>SEC EDGAR:</strong> Structured research API over public US SEC EDGAR filings; <strong>not</strong> investment, financial, legal, or tax advice.</li>
+      </ul>
+    </li>
+    <li><strong>Verification Guardrail:</strong> Responses are checked by an independent automated verifier before returning HTTP 200. Calls that fail verification return HTTP 500/503 and are never intentionally charged on Pay-Per-Event rails.</li>
     <li><strong>Refunds:</strong> Refunds for failed or defective API calls are processed according to the governing marketplace policy (Apify, RapidAPI, Zyla) or automatically up to the monthly subscription fee on direct plans.</li>
-    <li><strong>Liability Cap:</strong> Maximum aggregate liability for any claim is limited to the fees paid by the customer for the API during the preceding 30 days.</li>
+    <li><strong>Liability Cap:</strong> Maximum aggregate liability for any claim is limited to the fees paid by the customer for the applicable API during the preceding 30 days.</li>
   </ul>
   <p><a href="../">&larr; Back to API Docs</a></p>
 </body>

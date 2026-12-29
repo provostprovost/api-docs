@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SEC EDGAR API: Form 4 Insider Trading, 13F Holdings &amp; XBRL</title>
+  <meta name="description" content="Clean, SEC Fair Access-compliant REST & MCP API over official SEC EDGAR filings: standardized XBRL financial statements by ticker, parsed Form 4 open-market insider signals, and 13F institutional holdings QoQ deltas." />
+  <style>
+    :root { --bg: #0b1120; --card: #111827; --border: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --green: #34d399; --amber: #fbbf24; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 40px 20px 64px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; font-size: 14px; }
+    .nav a { color: var(--muted); text-decoration: none; margin-right: 16px; }
+    .nav a:hover { color: var(--text); }
+    .hero { display: flex; gap: 20px; align-items: center; margin-bottom: 24px; }
+    .hero img { width: 72px; height: 72px; border-radius: 16px; border: 1px solid var(--border); }
+    h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; }
+    .sub { color: var(--muted); margin: 0; font-size: 16px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 32px; }
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 14px; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 24px 0; }
+    .metric { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .metric .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric .val { font-size: 22px; font-weight: 700; margin-top: 4px; color: var(--green); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 24px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--accent); }
+    pre { background: #020617; border: 1px solid var(--border); border-radius: 10px; padding: 16px; overflow-x: auto; font-size: 13px; color: #e2e8f0; }
+    code { font-family: ui-monospace, SFMono-Regular, monospace; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .pill { display: inline-block; background: rgba(52, 211, 153, 0.14); color: var(--green); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div>
+        <a href="../">&larr; All APIs</a>
+        <a href="../pack3d/">Pack3D</a>
+        <a href="../einvoice/">EU E-Invoice</a>
+        <a href="../ercot-grid/">ERCOT Grid</a>
+        <a href="../property-risk/">Property Risk</a>
+        <a href="../openapi/?spec=sec-edgar">Interactive OpenAPI</a>
+      </div>
+      <span class="pill">SEC Fair Access Compliant &middot; Native MCP</span>
+    </div>
+
+    <div class="hero">
+      <img src="../assets/sec-edgar-logo.png" alt="SEC EDGAR API Logo" />
+      <div>
+        <h1>SEC EDGAR Form 4 Insiders, 13F Deltas &amp; XBRL Financials API</h1>
+        <p class="sub">Standardized US GAAP XBRL financials by ticker, parsed Form 4 open-market insider buys/sells (noise-filtered), and institutional 13F whale holdings with quarter-over-quarter share deltas.</p>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="../openapi/?spec=sec-edgar">OpenAPI 3.1 Reference</a>
+      <a class="btn btn-secondary" href="../">View Full API Catalog</a>
+    </div>
+
+    <p style="font-size:13px;color:var(--muted);margin-bottom:8px;"><strong>Independent XML &amp; 10-K ground-truth checks verified directly against raw SEC filings:</strong></p>
+    <div class="metrics">
+      <div class="metric"><div class="label">BRK 13F Exact Match</div><div class="val">$304.20B (0% diff)</div></div>
+      <div class="metric"><div class="label">AAPL FY24 10-K Rev</div><div class="val">$391.04B exact</div></div>
+      <div class="metric"><div class="label">GAAP Tag Harmonizer</div><div class="val" style="color:var(--accent);">AAPL / MSFT / NVDA</div></div>
+      <div class="metric"><div class="label">SEC Fair Access Cap</div><div class="val" style="color:var(--amber);">&le; 4 req/s/node</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Standardized XBRL Financials</h3>
+        <p style="margin:0;color:var(--muted);">Reconciles differing US-GAAP tags across companies (Revenue, Net Income, Operating Cash Flow, Assets, Liabilities, Cash, EPS, Gross Margin %, FCF) with latest-restatement precedence and exact period-end fiscal years.</p>
+      </div>
+      <div class="card">
+        <h3>Noise-Filtered Form 4 Insiders</h3>
+        <p style="margin:0;color:var(--muted);">Parses raw SEC Form 4 XML filings into clean open-market buys (<code>P</code>) vs. sells (<code>S</code>), filtering out routine RSU grants/tax withholdings by default, with direct SEC filing source URLs.</p>
+      </div>
+      <div class="card">
+        <h3>13F Whale Holdings &amp; QoQ Deltas</h3>
+        <p style="margin:0;color:var(--muted);">Aggregates multi-manager CUSIP rows automatically from SEC 13F-HR information tables and computes quarter-over-quarter share deltas (<code>NEW</code>, <code>INCREASED</code>, <code>DECREASED</code>, <code>EXITED</code>).</p>
+      </div>
+    </div>
+
+    <h2>Endpoints</h2>
+    <table>
+      <thead><tr><th>Method &amp; Path</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /v1/company/financials</code></td><td>Standardized annual or quarterly XBRL financial statements &amp; derived ratios by ticker/CIK</td></tr>
+        <tr><td><code>GET /v1/insiders/form4</code></td><td>Parsed Form 4 insider buys/sells with officer/director roles, dollar values &amp; net sentiment</td></tr>
+        <tr><td><code>GET /v1/institutions/13f</code></td><td>13F-HR institutional holdings &amp; QoQ position deltas (supports CIK or shortcuts: <code>berkshire</code>, <code>bridgewater</code>, <code>citadel</code>, <code>pershing</code>, <code>scion</code>)</td></tr>
+        <tr><td><code>GET /v1/filings/recent</code></td><td>Recent SEC filings index (10-K, 10-Q, 8-K, Form 4, 13F-HR) with direct EDGAR URLs</td></tr>
+        <tr><td><code>POST /mcp</code></td><td>Native MCP Streamable HTTP tools (<code>sec_company_financials</code>, <code>sec_form4_insiders</code>, <code>sec_13f_holdings_delta</code>, <code>sec_recent_filings</code>)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Example Request</h2>
+    <pre><code>curl "https://YOUR_ENDPOINT/v1/institutions/13f?cik=berkshire&amp;top=20"</code></pre>
+
+    <footer>
+      Sourced exclusively from official public US SEC EDGAR filings (<code>data.sec.gov</code> / <code>sec.gov/Archives/edgar</code>) under strict SEC Fair Access rate limiting and descriptive User-Agent identification. Data engineering &amp; research API only — not investment advice. &middot;
+      <a href="../privacy/">Privacy</a> &middot; <a href="../terms/">Terms</a>
+    </footer>
+  </div>
+</body>
+</html>

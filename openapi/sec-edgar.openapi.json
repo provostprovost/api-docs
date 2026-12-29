@@ -1,0 +1,1150 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SEC EDGAR Form 4 Insiders, 13F Deltas & XBRL Financials API",
+    "version": "0.1.0",
+    "description": "Clean, SEC Fair Access-compliant REST & MCP API over official SEC EDGAR filings: standardized XBRL financial statements by ticker, parsed Form 4 open-market insider buys/sales, and 13F institutional whale QoQ deltas."
+  },
+  "components": {
+    "schemas": {},
+    "parameters": {}
+  },
+  "paths": {
+    "/v1/company/financials": {
+      "get": {
+        "summary": "Standardized SEC EDGAR XBRL financial statements by stock ticker",
+        "description": "Resolves ticker -> CIK and normalizes official SEC US-GAAP XBRL filings into clean annual (10-K) or quarterly (10-Q) Revenue, Gross Profit, Operating Income, Net Income, EPS, Balance Sheet, Operating Cash Flow, CapEx, Free Cash Flow, and Margins.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12
+            },
+            "required": true,
+            "name": "ticker",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "annual",
+                "quarterly"
+              ],
+              "default": "annual"
+            },
+            "required": false,
+            "name": "period",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12,
+              "default": 5
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified standardized SEC XBRL financial statements",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fetchedAt": {
+                      "type": "string"
+                    },
+                    "cached": {
+                      "type": "boolean"
+                    },
+                    "company": {
+                      "type": "object",
+                      "properties": {
+                        "ticker": {
+                          "type": "string"
+                        },
+                        "cik": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "ticker",
+                        "cik",
+                        "name"
+                      ]
+                    },
+                    "periodType": {
+                      "type": "string",
+                      "enum": [
+                        "annual",
+                        "quarterly"
+                      ]
+                    },
+                    "periods": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "fiscalYear": {
+                            "type": "integer"
+                          },
+                          "fiscalPeriod": {
+                            "type": "string"
+                          },
+                          "periodEnd": {
+                            "type": "string"
+                          },
+                          "filedDate": {
+                            "type": "string"
+                          },
+                          "form": {
+                            "type": "string"
+                          },
+                          "revenueUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "grossProfitUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "operatingIncomeUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "netIncomeUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "epsDilutedUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "cashAndEquivalentsUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "totalAssetsUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "totalLiabilitiesUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "stockholdersEquityUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "operatingCashFlowUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "capexUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "freeCashFlowUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "grossMarginPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "operatingMarginPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "netMarginPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "fiscalYear",
+                          "fiscalPeriod",
+                          "periodEnd",
+                          "filedDate",
+                          "form",
+                          "revenueUsd",
+                          "grossProfitUsd",
+                          "operatingIncomeUsd",
+                          "netIncomeUsd",
+                          "epsDilutedUsd",
+                          "cashAndEquivalentsUsd",
+                          "totalAssetsUsd",
+                          "totalLiabilitiesUsd",
+                          "stockholdersEquityUsd",
+                          "operatingCashFlowUsd",
+                          "capexUsd",
+                          "freeCashFlowUsd",
+                          "grossMarginPct",
+                          "operatingMarginPct",
+                          "netMarginPct"
+                        ]
+                      }
+                    },
+                    "attribution": {
+                      "type": "string"
+                    },
+                    "verification": {
+                      "type": "object",
+                      "properties": {
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "checksRun": {
+                          "type": "integer"
+                        },
+                        "violations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "warnings": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "passed",
+                        "checksRun",
+                        "violations",
+                        "warnings"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "fetchedAt",
+                    "cached",
+                    "company",
+                    "periodType",
+                    "periods",
+                    "attribution",
+                    "verification"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown ticker (not billed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "SEC EDGAR unavailable or verification failed (not billed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/insiders/form4": {
+      "get": {
+        "summary": "Parsed SEC Form 4 insider trading & open-market cluster-buy signals",
+        "description": "Fetches and parses recent official SEC Form 4 XML filings for any US stock ticker, separating real open-market buys (P) and sales (S) from noisy stock grants (A) and tax withholdings (F) with officer/director flags and cluster-buy detection.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12
+            },
+            "required": true,
+            "name": "ticker",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "true",
+                    "false"
+                  ]
+                }
+              ],
+              "default": true
+            },
+            "required": false,
+            "name": "openMarketOnly",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 10
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified parsed SEC Form 4 insider transactions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fetchedAt": {
+                      "type": "string"
+                    },
+                    "cached": {
+                      "type": "boolean"
+                    },
+                    "company": {
+                      "type": "object",
+                      "properties": {
+                        "ticker": {
+                          "type": "string"
+                        },
+                        "cik": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "ticker",
+                        "cik",
+                        "name"
+                      ]
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {
+                        "filingsParsed": {
+                          "type": "integer"
+                        },
+                        "transactionsReturned": {
+                          "type": "integer"
+                        },
+                        "openMarketBuyCount": {
+                          "type": "integer"
+                        },
+                        "openMarketSellCount": {
+                          "type": "integer"
+                        },
+                        "distinctBuyers": {
+                          "type": "integer"
+                        },
+                        "totalBuyValueUsd": {
+                          "type": "number"
+                        },
+                        "totalSellValueUsd": {
+                          "type": "number"
+                        },
+                        "netOpenMarketUsd": {
+                          "type": "number"
+                        },
+                        "clusterBuySignal": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "filingsParsed",
+                        "transactionsReturned",
+                        "openMarketBuyCount",
+                        "openMarketSellCount",
+                        "distinctBuyers",
+                        "totalBuyValueUsd",
+                        "totalSellValueUsd",
+                        "netOpenMarketUsd",
+                        "clusterBuySignal"
+                      ]
+                    },
+                    "transactions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "accessionNumber": {
+                            "type": "string"
+                          },
+                          "filingDate": {
+                            "type": "string"
+                          },
+                          "transactionDate": {
+                            "type": "string"
+                          },
+                          "insiderName": {
+                            "type": "string"
+                          },
+                          "insiderTitle": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "isDirector": {
+                            "type": "boolean"
+                          },
+                          "isOfficer": {
+                            "type": "boolean"
+                          },
+                          "isTenPercentOwner": {
+                            "type": "boolean"
+                          },
+                          "transactionCode": {
+                            "type": "string"
+                          },
+                          "transactionLabel": {
+                            "type": "string"
+                          },
+                          "acquiredDisposed": {
+                            "type": "string",
+                            "enum": [
+                              "A",
+                              "D",
+                              "UNKNOWN"
+                            ]
+                          },
+                          "shares": {
+                            "type": "number"
+                          },
+                          "pricePerShareUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "totalValueUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "sharesOwnedAfter": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "secFilingUrl": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "accessionNumber",
+                          "filingDate",
+                          "transactionDate",
+                          "insiderName",
+                          "insiderTitle",
+                          "isDirector",
+                          "isOfficer",
+                          "isTenPercentOwner",
+                          "transactionCode",
+                          "transactionLabel",
+                          "acquiredDisposed",
+                          "shares",
+                          "pricePerShareUsd",
+                          "totalValueUsd",
+                          "sharesOwnedAfter",
+                          "secFilingUrl"
+                        ]
+                      }
+                    },
+                    "attribution": {
+                      "type": "string"
+                    },
+                    "verification": {
+                      "type": "object",
+                      "properties": {
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "checksRun": {
+                          "type": "integer"
+                        },
+                        "violations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "warnings": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "passed",
+                        "checksRun",
+                        "violations",
+                        "warnings"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "fetchedAt",
+                    "cached",
+                    "company",
+                    "summary",
+                    "transactions",
+                    "attribution",
+                    "verification"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown ticker (not billed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "SEC EDGAR unavailable or verification failed (not billed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/institutions/13f": {
+      "get": {
+        "summary": "SEC 13F institutional whale holdings & quarter-over-quarter position deltas",
+        "description": "Aggregates duplicate manager sub-lines by CUSIP across the latest and prior quarter official 13F-HR XML tables for any institutional manager CIK (or presets like 'berkshire', 'pershing', 'bridgewater', 'scion', 'citadel') and computes NEW, INCREASED, DECREASED, and EXITED positions.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "default": "berkshire"
+            },
+            "required": false,
+            "name": "cik",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            },
+            "required": false,
+            "name": "top",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ALL",
+                "NEW",
+                "INCREASED",
+                "DECREASED",
+                "EXITED",
+                "UNCHANGED"
+              ],
+              "default": "ALL"
+            },
+            "required": false,
+            "name": "actionFilter",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified 13F institutional holdings and QoQ deltas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fetchedAt": {
+                      "type": "string"
+                    },
+                    "cached": {
+                      "type": "boolean"
+                    },
+                    "manager": {
+                      "type": "object",
+                      "properties": {
+                        "cik": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "latestFilingDate": {
+                          "type": "string"
+                        },
+                        "latestReportDate": {
+                          "type": "string"
+                        },
+                        "priorFilingDate": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "priorReportDate": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "cik",
+                        "name",
+                        "latestFilingDate",
+                        "latestReportDate",
+                        "priorFilingDate",
+                        "priorReportDate"
+                      ]
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {
+                        "totalPositions": {
+                          "type": "integer"
+                        },
+                        "totalPortfolioValueUsd": {
+                          "type": "number"
+                        },
+                        "top10ConcentrationPct": {
+                          "type": "number"
+                        },
+                        "newPositionsCount": {
+                          "type": "integer"
+                        },
+                        "increasedCount": {
+                          "type": "integer"
+                        },
+                        "decreasedCount": {
+                          "type": "integer"
+                        },
+                        "exitedPositionsCount": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "totalPositions",
+                        "totalPortfolioValueUsd",
+                        "top10ConcentrationPct",
+                        "newPositionsCount",
+                        "increasedCount",
+                        "decreasedCount",
+                        "exitedPositionsCount"
+                      ]
+                    },
+                    "holdings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "cusip": {
+                            "type": "string"
+                          },
+                          "issuerName": {
+                            "type": "string"
+                          },
+                          "titleOfClass": {
+                            "type": "string"
+                          },
+                          "shares": {
+                            "type": "number"
+                          },
+                          "priorShares": {
+                            "type": "number"
+                          },
+                          "shareDelta": {
+                            "type": "number"
+                          },
+                          "shareDeltaPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "valueUsd": {
+                            "type": "number"
+                          },
+                          "priorValueUsd": {
+                            "type": "number"
+                          },
+                          "portfolioWeightPct": {
+                            "type": "number"
+                          },
+                          "changeStatus": {
+                            "type": "string",
+                            "enum": [
+                              "NEW",
+                              "INCREASED",
+                              "DECREASED",
+                              "EXITED",
+                              "UNCHANGED"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "cusip",
+                          "issuerName",
+                          "titleOfClass",
+                          "shares",
+                          "priorShares",
+                          "shareDelta",
+                          "shareDeltaPct",
+                          "valueUsd",
+                          "priorValueUsd",
+                          "portfolioWeightPct",
+                          "changeStatus"
+                        ]
+                      }
+                    },
+                    "attribution": {
+                      "type": "string"
+                    },
+                    "verification": {
+                      "type": "object",
+                      "properties": {
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "checksRun": {
+                          "type": "integer"
+                        },
+                        "violations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "warnings": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "passed",
+                        "checksRun",
+                        "violations",
+                        "warnings"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "fetchedAt",
+                    "cached",
+                    "manager",
+                    "summary",
+                    "holdings",
+                    "attribution",
+                    "verification"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid CIK or preset (not billed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No 13F-HR filings found (not billed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "SEC EDGAR unavailable or verification failed (not billed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/filings/recent": {
+      "get": {
+        "summary": "Recent SEC EDGAR filings index by ticker with direct document URLs",
+        "description": "Returns recent SEC filings (filterable by comma-separated form types like 10-K,10-Q,8-K,4,DEF 14A) with direct primary SEC document URLs.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12
+            },
+            "required": true,
+            "name": "ticker",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "forms",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified SEC filings list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fetchedAt": {
+                      "type": "string"
+                    },
+                    "cached": {
+                      "type": "boolean"
+                    },
+                    "company": {
+                      "type": "object",
+                      "properties": {
+                        "ticker": {
+                          "type": "string"
+                        },
+                        "cik": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "ticker",
+                        "cik",
+                        "name"
+                      ]
+                    },
+                    "filings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "form": {
+                            "type": "string"
+                          },
+                          "filingDate": {
+                            "type": "string"
+                          },
+                          "reportDate": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "accessionNumber": {
+                            "type": "string"
+                          },
+                          "primaryDocument": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "documentUrl": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "form",
+                          "filingDate",
+                          "reportDate",
+                          "accessionNumber",
+                          "primaryDocument",
+                          "description",
+                          "documentUrl"
+                        ]
+                      }
+                    },
+                    "attribution": {
+                      "type": "string"
+                    },
+                    "verification": {
+                      "type": "object",
+                      "properties": {
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "checksRun": {
+                          "type": "integer"
+                        },
+                        "violations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "warnings": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "passed",
+                        "checksRun",
+                        "violations",
+                        "warnings"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "fetchedAt",
+                    "cached",
+                    "company",
+                    "filings",
+                    "attribution",
+                    "verification"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown ticker (not billed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "SEC EDGAR unavailable (not billed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {},
+  "servers": [
+    {
+      "url": "https://sec-edgar-REPLACE_WITH_CLOUD_RUN_URL.run.app",
+      "description": "Production Cloud Run endpoint"
+    }
+  ]
+}

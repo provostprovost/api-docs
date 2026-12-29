@@ -1,0 +1,824 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "US Property Flood, Hazard & Environmental Risk API",
+    "version": "0.1.0",
+    "description": "Verified US property underwriting enrichment combining official FEMA NFHL 100-year flood zones, FEMA National Risk Index (12 hazards at Census Tract granularity), EPA Superfund/Brownfields/TRI proximity, and USGS seismic activity."
+  },
+  "components": {
+    "schemas": {},
+    "parameters": {}
+  },
+  "paths": {
+    "/v1/property/risk": {
+      "get": {
+        "summary": "Full US property flood, natural hazard & environmental underwriting profile",
+        "description": "Resolves any US street address or lat/lng and returns FEMA NFHL 100-year flood zone, Census Tract FEMA National Risk Index (12 hazards), nearby EPA Superfund/Brownfields/TRI sites, USGS seismic history, and a deterministic underwriting risk score.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 4,
+              "maxLength": 240
+            },
+            "required": false,
+            "name": "address",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": 18,
+              "maximum": 72
+            },
+            "required": false,
+            "name": "latitude",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": -65
+            },
+            "required": false,
+            "name": "longitude",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": 0.25,
+              "maximum": 10,
+              "default": 2
+            },
+            "required": false,
+            "name": "epaRadiusMiles",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified property hazard & underwriting report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fetchedAt": {
+                      "type": "string"
+                    },
+                    "cached": {
+                      "type": "boolean"
+                    },
+                    "location": {
+                      "type": "object",
+                      "properties": {
+                        "matchedAddress": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "latitude": {
+                          "type": "number"
+                        },
+                        "longitude": {
+                          "type": "number"
+                        },
+                        "stateFips": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "countyFips": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "tractFips": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "countyName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "stateName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "matchedAddress",
+                        "latitude",
+                        "longitude",
+                        "stateFips",
+                        "countyFips",
+                        "tractFips",
+                        "countyName",
+                        "stateName"
+                      ]
+                    },
+                    "flood": {
+                      "type": "object",
+                      "properties": {
+                        "floodZone": {
+                          "type": "string"
+                        },
+                        "zoneSubtype": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "isSpecialFloodHazardArea": {
+                          "type": "boolean"
+                        },
+                        "mandatoryFloodInsuranceLikely": {
+                          "type": "boolean"
+                        },
+                        "baseFloodElevationFt": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "firmPanelId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "riskTier": {
+                          "type": "string",
+                          "enum": [
+                            "high",
+                            "moderate",
+                            "minimal",
+                            "undetermined"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "floodZone",
+                        "zoneSubtype",
+                        "isSpecialFloodHazardArea",
+                        "mandatoryFloodInsuranceLikely",
+                        "baseFloodElevationFt",
+                        "firmPanelId",
+                        "riskTier"
+                      ]
+                    },
+                    "nationalRiskIndex": {
+                      "type": "object",
+                      "properties": {
+                        "granularity": {
+                          "type": "string",
+                          "enum": [
+                            "census_tract",
+                            "county",
+                            "unavailable"
+                          ]
+                        },
+                        "compositeRiskScore": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "compositeRiskRating": {
+                          "type": "string"
+                        },
+                        "socialVulnerabilityRating": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "communityResilienceRating": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "tractPopulation": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "tractBuildingValueUsd": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "topHazards": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "hazard": {
+                                "type": "string"
+                              },
+                              "code": {
+                                "type": "string"
+                              },
+                              "riskScore": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "riskRating": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "hazard",
+                              "code",
+                              "riskScore",
+                              "riskRating"
+                            ]
+                          }
+                        },
+                        "hazards": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "hazard": {
+                                "type": "string"
+                              },
+                              "code": {
+                                "type": "string"
+                              },
+                              "riskScore": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "riskRating": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "hazard",
+                              "code",
+                              "riskScore",
+                              "riskRating"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "granularity",
+                        "compositeRiskScore",
+                        "compositeRiskRating",
+                        "socialVulnerabilityRating",
+                        "communityResilienceRating",
+                        "tractPopulation",
+                        "tractBuildingValueUsd",
+                        "topHazards",
+                        "hazards"
+                      ]
+                    },
+                    "environmental": {
+                      "type": "object",
+                      "properties": {
+                        "radiusMiles": {
+                          "type": "number"
+                        },
+                        "totalSitesFound": {
+                          "type": "integer"
+                        },
+                        "superfundNplCount": {
+                          "type": "integer"
+                        },
+                        "superfundSemsCount": {
+                          "type": "integer"
+                        },
+                        "brownfieldCount": {
+                          "type": "integer"
+                        },
+                        "toxicReleaseCount": {
+                          "type": "integer"
+                        },
+                        "sites": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "program": {
+                                "type": "string"
+                              },
+                              "category": {
+                                "type": "string",
+                                "enum": [
+                                  "superfund_npl",
+                                  "superfund_sems",
+                                  "brownfield",
+                                  "toxic_release"
+                                ]
+                              },
+                              "city": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "state": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "program",
+                              "category",
+                              "city",
+                              "state"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "radiusMiles",
+                        "totalSitesFound",
+                        "superfundNplCount",
+                        "superfundSemsCount",
+                        "brownfieldCount",
+                        "toxicReleaseCount",
+                        "sites"
+                      ]
+                    },
+                    "seismic": {
+                      "type": "object",
+                      "properties": {
+                        "radiusKm": {
+                          "type": "number"
+                        },
+                        "lookbackYears": {
+                          "type": "integer"
+                        },
+                        "earthquakesM3Plus": {
+                          "type": "integer"
+                        },
+                        "earthquakesM45Plus": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "radiusKm",
+                        "lookbackYears",
+                        "earthquakesM3Plus",
+                        "earthquakesM45Plus"
+                      ]
+                    },
+                    "underwritingSummary": {
+                      "type": "object",
+                      "properties": {
+                        "overallHazardScore": {
+                          "type": "number"
+                        },
+                        "overallRiskTier": {
+                          "type": "string",
+                          "enum": [
+                            "low",
+                            "moderate",
+                            "elevated",
+                            "high"
+                          ]
+                        },
+                        "flags": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "overallHazardScore",
+                        "overallRiskTier",
+                        "flags"
+                      ]
+                    },
+                    "attributions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "verification": {
+                      "type": "object",
+                      "properties": {
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "checksRun": {
+                          "type": "integer"
+                        },
+                        "violations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "warnings": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "passed",
+                        "checksRun",
+                        "violations",
+                        "warnings"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "fetchedAt",
+                    "cached",
+                    "location",
+                    "flood",
+                    "nationalRiskIndex",
+                    "environmental",
+                    "seismic",
+                    "underwritingSummary",
+                    "attributions",
+                    "verification"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing address or coordinates",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Address could not be matched by US Census Geocoder (not billed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream federal GIS unavailable or failed verification (not billed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/property/flood": {
+      "get": {
+        "summary": "Parcel-point FEMA NFHL 100-year flood zone lookup",
+        "description": "Fast FEMA National Flood Hazard Layer lookup for any US street address or lat/lng, returning flood zone code, Special Flood Hazard Area (SFHA) flag, mandatory flood insurance indicator, and Base Flood Elevation.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 4,
+              "maxLength": 240
+            },
+            "required": false,
+            "name": "address",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": 18,
+              "maximum": 72
+            },
+            "required": false,
+            "name": "latitude",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": -65
+            },
+            "required": false,
+            "name": "longitude",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified FEMA NFHL flood zone lookup",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fetchedAt": {
+                      "type": "string"
+                    },
+                    "cached": {
+                      "type": "boolean"
+                    },
+                    "location": {
+                      "type": "object",
+                      "properties": {
+                        "matchedAddress": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "latitude": {
+                          "type": "number"
+                        },
+                        "longitude": {
+                          "type": "number"
+                        },
+                        "stateFips": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "countyFips": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "tractFips": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "countyName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "stateName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "matchedAddress",
+                        "latitude",
+                        "longitude",
+                        "stateFips",
+                        "countyFips",
+                        "tractFips",
+                        "countyName",
+                        "stateName"
+                      ]
+                    },
+                    "flood": {
+                      "type": "object",
+                      "properties": {
+                        "floodZone": {
+                          "type": "string"
+                        },
+                        "zoneSubtype": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "isSpecialFloodHazardArea": {
+                          "type": "boolean"
+                        },
+                        "mandatoryFloodInsuranceLikely": {
+                          "type": "boolean"
+                        },
+                        "baseFloodElevationFt": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "firmPanelId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "riskTier": {
+                          "type": "string",
+                          "enum": [
+                            "high",
+                            "moderate",
+                            "minimal",
+                            "undetermined"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "floodZone",
+                        "zoneSubtype",
+                        "isSpecialFloodHazardArea",
+                        "mandatoryFloodInsuranceLikely",
+                        "baseFloodElevationFt",
+                        "firmPanelId",
+                        "riskTier"
+                      ]
+                    },
+                    "attributions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "verification": {
+                      "type": "object",
+                      "properties": {
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "checksRun": {
+                          "type": "integer"
+                        },
+                        "violations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "warnings": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "passed",
+                        "checksRun",
+                        "violations",
+                        "warnings"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "fetchedAt",
+                    "cached",
+                    "location",
+                    "flood",
+                    "attributions",
+                    "verification"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing address or coordinates",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Address not found (not billed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "FEMA NFHL unavailable or failed verification (not billed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {},
+  "servers": [
+    {
+      "url": "https://property-risk-REPLACE_WITH_CLOUD_RUN_URL.run.app",
+      "description": "Production Cloud Run endpoint"
+    }
+  ]
+}

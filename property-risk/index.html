@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>US Property Risk: FEMA Flood Zone, EPA Superfund &amp; Hazard API</title>
+  <meta name="description" content="Single-call US property underwriting enrichment combining official FEMA NFHL 100-year flood zones, FEMA National Risk Index (12 hazards), EPA Superfund/Brownfields/TRI proximity, and USGS 10-year seismic history." />
+  <style>
+    :root { --bg: #0b1120; --card: #111827; --border: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --green: #34d399; --amber: #fbbf24; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 40px 20px 64px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; font-size: 14px; }
+    .nav a { color: var(--muted); text-decoration: none; margin-right: 16px; }
+    .nav a:hover { color: var(--text); }
+    .hero { display: flex; gap: 20px; align-items: center; margin-bottom: 24px; }
+    .hero img { width: 72px; height: 72px; border-radius: 16px; border: 1px solid var(--border); }
+    h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; }
+    .sub { color: var(--muted); margin: 0; font-size: 16px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 32px; }
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 14px; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 24px 0; }
+    .metric { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .metric .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric .val { font-size: 22px; font-weight: 700; margin-top: 4px; color: var(--amber); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 24px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--accent); }
+    pre { background: #020617; border: 1px solid var(--border); border-radius: 10px; padding: 16px; overflow-x: auto; font-size: 13px; color: #e2e8f0; }
+    code { font-family: ui-monospace, SFMono-Regular, monospace; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .pill { display: inline-block; background: rgba(52, 211, 153, 0.14); color: var(--green); padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div>
+        <a href="../">&larr; All APIs</a>
+        <a href="../pack3d/">Pack3D</a>
+        <a href="../einvoice/">EU E-Invoice</a>
+        <a href="../ercot-grid/">ERCOT Grid</a>
+        <a href="../sec-edgar/">SEC EDGAR</a>
+        <a href="../openapi/?spec=property-risk">Interactive OpenAPI</a>
+      </div>
+      <span class="pill">US Federal Sources &middot; Native MCP</span>
+    </div>
+
+    <div class="hero">
+      <img src="../assets/property-risk-logo.png" alt="US Property Risk API Logo" />
+      <div>
+        <h1>US Property Flood, Hazard &amp; Environmental Risk API</h1>
+        <p class="sub">Single-call US property underwriting enrichment combining official FEMA NFHL parcel flood zones, FEMA National Risk Index (12 hazards), EPA Superfund/Brownfields/TRI proximity, and USGS 10-year seismic history.</p>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="../openapi/?spec=property-risk">OpenAPI 3.1 Reference</a>
+      <a class="btn btn-secondary" href="../">View Full API Catalog</a>
+    </div>
+
+    <p style="font-size:13px;color:var(--muted);margin-bottom:8px;"><strong>Independent real-world ground-truth controls verified automatically:</strong></p>
+    <div class="metrics">
+      <div class="metric"><div class="label">Key West, FL Flood</div><div class="val" style="color:var(--accent);">Zone AE (BFE 7 ft)</div></div>
+      <div class="metric"><div class="label">Gowanus, NY EPA</div><div class="val" style="color:var(--amber);">1 NPL Superfund</div></div>
+      <div class="metric"><div class="label">Malibu, CA Wildfire</div><div class="val" style="color:var(--amber);">95.13 / 100 pct</div></div>
+      <div class="metric"><div class="label">SF vs Austin M3+</div><div class="val" style="color:var(--green);">151 vs 0 (10y)</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>5 Federal APIs &rarr; 1 Verified JSON</h3>
+        <p style="margin:0;color:var(--muted);">Consolidates US Census Geocoder, FEMA NFHL Flood Hazard Layer, FEMA National Risk Index Census Tracts, EPA FRS (NPL/SEMS/ACRES/TRI), and USGS Earthquake Catalog into one clean underwriting payload.</p>
+      </div>
+      <div class="card">
+        <h3>Deterministic Underwriting Flags</h3>
+        <p style="margin:0;color:var(--muted);">Computes clear boolean and rule flags: <code>isSpecialFloodHazardArea</code>, <code>mandatoryFloodInsuranceLikely</code>, <code>EPA_SUPERFUND_NPL_WITHIN_&lt;r&gt;MI</code>, <code>HIGH_WFIR_RISK</code> (&ge;85th percentile or High rating), and composite risk tier.</p>
+      </div>
+      <div class="card">
+        <h3>Verified Before Billing</h3>
+        <p style="margin:0;color:var(--muted);">Every response runs an independent verifier checking coordinate bounds, FEMA flood zone validity, Census tract FIPS, non-negative counts, and required agency attributions before returning HTTP 200.</p>
+      </div>
+    </div>
+
+    <h2>Endpoints</h2>
+    <table>
+      <thead><tr><th>Method &amp; Path</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /v1/property/risk</code></td><td>Full multi-agency property underwriting dossier by US street address or lat/lon</td></tr>
+        <tr><td><code>GET /v1/property/flood</code></td><td>Fast, lower-cost FEMA NFHL parcel-point flood zone, BFE, and SFHA determination</td></tr>
+        <tr><td><code>POST /mcp</code></td><td>Native MCP Streamable HTTP tools (<code>property_risk_report</code>, <code>property_flood_zone</code>)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Example Request</h2>
+    <pre><code>curl "https://YOUR_ENDPOINT/v1/property/risk?address=100+Congress+Ave,+Austin,+TX+78701&amp;epaRadiusMiles=2"</code></pre>
+
+    <footer>
+      Uses US Federal public-domain data (17 U.S.C. &sect; 105): US Census Bureau Geocoder (this product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau), FEMA NFHL &amp; National Risk Index, US EPA FRS, and USGS Earthquake Catalog. Screening &amp; decision-support only — not an official FEMA Standard Flood Hazard Determination (SFHDF) or ASTM Phase I ESA. &middot;
+      <a href="../privacy/">Privacy</a> &middot; <a href="../terms/">Terms</a>
+    </footer>
+  </div>
+</body>
+</html>

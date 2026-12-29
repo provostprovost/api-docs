@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Deterministic Developer &amp; Agent APIs — Pack3D, EU E-Invoice, ERCOT Grid</title>
-  <meta name="description" content="Verified zero-storage developer REST APIs and native MCP servers: 3D Bin Packing & Cartonization, EU EN 16931 / XRechnung / Peppol E-Invoice Validator, and Texas ERCOT Power Grid Telemetry & GIS Interconnection Queue." />
+  <title>Deterministic Developer &amp; Agent APIs — Pack3D, EU E-Invoice, ERCOT, Property Risk &amp; SEC EDGAR</title>
+  <meta name="description" content="Verified zero-storage developer REST APIs and native MCP servers: Pack3D Bin Packing, EU EN 16931 E-Invoice Validator, Texas ERCOT Grid Telemetry, US Property FEMA/EPA Risk, and SEC EDGAR Form 4/13F/XBRL." />
   <style>
     body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; max-width: 860px; margin: 48px auto; padding: 0 20px; color: #0f172a; line-height: 1.6; }
     code, pre { background: #f1f5f9; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, monospace; }
@@ -90,6 +90,46 @@
       <a href="./ercot-grid/">Visual Showcase &amp; Live Metrics &rarr;</a>
       <a href="https://apify.com/provost/ercot-texas-grid-telemetry-api">Apify Store &rarr;</a>
       <a href="https://rapidapi.com/BrianProvost/api/ercot-texas-grid-telemetry-lmp-prices-gis-queue">RapidAPI Hub &rarr;</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <img src="./assets/property-risk-logo.png" alt="US Property Risk API Logo" />
+      <h2>4. US Property Risk — Flood, FEMA NRI Hazards, EPA Superfund &amp; USGS Seismic API</h2>
+    </div>
+    <p>
+      Single-call US property underwriting enrichment combining official US Census geocoding, FEMA NFHL parcel-point 100-year flood zones &amp; Base Flood Elevation, FEMA National Risk Index (12 hazards), EPA Superfund/Brownfields/TRI proximity, and USGS 10-year seismic history.
+    </p>
+    <ul>
+      <li><code>GET /v1/property/risk</code> — Full multi-agency underwriting dossier by street address or lat/lon.</li>
+      <li><code>GET /v1/property/flood</code> — Fast FEMA NFHL parcel-point flood zone, BFE, and SFHA determination.</li>
+      <li><code>POST /mcp</code> &middot; <a href="./openapi/property-risk.openapi.json">OpenAPI 3.1 Spec</a></li>
+    </ul>
+    <div class="links">
+      <a href="./property-risk/">Visual Showcase &amp; Ground-Truth Controls &rarr;</a>
+      <a href="./openapi/?spec=property-risk">Interactive OpenAPI &rarr;</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <img src="./assets/sec-edgar-logo.png" alt="SEC EDGAR API Logo" />
+      <h2>5. SEC EDGAR — Form 4 Insiders, 13F Whale Deltas &amp; XBRL Financials API</h2>
+    </div>
+    <p>
+      SEC Fair Access-compliant REST &amp; MCP API over official US SEC EDGAR filings: standardized US-GAAP XBRL financial statements by ticker, noise-filtered Form 4 open-market insider buys/sells, institutional 13F holdings with QoQ deltas, and recent filing index.
+    </p>
+    <ul>
+      <li><code>GET /v1/company/financials</code> — Standardized annual/quarterly XBRL financials &amp; ratios.</li>
+      <li><code>GET /v1/insiders/form4</code> — Parsed open-market insider buys/sells with net dollar sentiment.</li>
+      <li><code>GET /v1/institutions/13f</code> — CUSIP-aggregated 13F holdings &amp; QoQ share deltas (<code>berkshire</code>, <code>bridgewater</code>, <code>citadel</code>, etc.).</li>
+      <li><code>GET /v1/filings/recent</code> — Recent 10-K/10-Q/8-K/Form 4/13F filings with direct SEC URLs.</li>
+      <li><code>POST /mcp</code> &middot; <a href="./openapi/sec-edgar.openapi.json">OpenAPI 3.1 Spec</a></li>
+    </ul>
+    <div class="links">
+      <a href="./sec-edgar/">Visual Showcase &amp; Verification Proof &rarr;</a>
+      <a href="./openapi/?spec=sec-edgar">Interactive OpenAPI &rarr;</a>
     </div>
   </div>
 

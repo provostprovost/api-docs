@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Interactive OpenAPI 3.1 Reference — Pack3D, EU E-Invoice &amp; ERCOT Grid</title>
+  <title>Interactive OpenAPI 3.1 Reference — Autonomous Deterministic APIs</title>
   <style>
     body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: #0b1120; color: #f8fafc; }
     .bar { display: flex; gap: 12px; align-items: center; padding: 12px 20px; background: #111827; border-bottom: 1px solid #1e293b; flex-wrap: wrap; }
@@ -19,11 +19,13 @@
     <a id="tab-pack3d" href="?spec=pack3d">Pack3D</a>
     <a id="tab-einvoice" href="?spec=einvoice">EU E-Invoice</a>
     <a id="tab-ercot-grid" href="?spec=ercot-grid">ERCOT Grid</a>
+    <a id="tab-property-risk" href="?spec=property-risk">Property Risk</a>
+    <a id="tab-sec-edgar" href="?spec=sec-edgar">SEC EDGAR</a>
   </div>
   <div id="scalar-root"></div>
   <script>
     const params = new URLSearchParams(window.location.search);
-    const allowed = new Set(["pack3d", "einvoice", "ercot-grid"]);
+    const allowed = new Set(["pack3d", "einvoice", "ercot-grid", "property-risk", "sec-edgar"]);
     const spec = allowed.has(params.get("spec")) ? params.get("spec") : "pack3d";
     document.getElementById("tab-" + spec).classList.add("active");
     const script = document.createElement("script");
