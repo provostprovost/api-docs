@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RechnungCheck for macOS — 100% Offline E-Rechnung Viewer, Validator &amp; Batch Auditor</title>
+  <meta name="description" content="100% Offline macOS app to view, validate, batch-audit, print, and export XRechnung 3.0, ZUGFeRD / Factur-X PDFs, and Peppol BIS 3.0 e-invoices." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #26334a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; }
+    .brand img { width: 38px; height: 38px; border-radius: 9px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+    .nav-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 14px; }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+    }
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .lang-toggle button.active { background: var(--accent); color: #ffffff; }
+    .hero { padding: 40px 0 28px; text-align: center; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(28px, 4.5vw, 44px); margin: 0 0 12px; letter-spacing: -0.025em; }
+    .lead { max-width: 720px; margin: 0 auto 24px; color: var(--muted); font-size: 16.5px; }
+    .section { margin-top: 40px; }
+    .section h2 { font-size: 22px; margin: 0 0 8px; letter-spacing: -0.015em; }
+    .section-sub { color: var(--muted); margin: 0 0 18px; font-size: 14.5px; }
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 20px; }
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .video-card video { width: 100%; display: block; background: #020617; aspect-ratio: 16 / 9; }
+    .video-meta { padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .video-meta strong { font-size: 15px; display: block; }
+    .video-meta span { font-size: 12.5px; color: var(--muted); }
+    .btn-sm {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .btn-sm:hover { background: #26354d; text-decoration: none; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+    .tier-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .tier-free { background: rgba(34, 197, 94, 0.15); color: #86efac; }
+    .tier-pro { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .info-card h3 { margin: 0 0 8px; font-size: 16px; }
+    .info-card p, .info-card li { color: var(--muted); font-size: 13.5px; }
+    .info-card ul { padding-left: 18px; margin: 8px 0 0; }
+    footer {
+      margin-top: 52px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    [data-lang] { display: none; }
+    body.lang-de [data-lang="de"] { display: block; }
+    body.lang-en [data-lang="en"] { display: block; }
+    body.lang-de span[data-lang="de"], body.lang-en span[data-lang="en"] { display: inline; }
+    body.lang-de a[data-lang="de"], body.lang-en a[data-lang="en"] { display: inline-block; }
+  </style>
+</head>
+<body class="lang-de">
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <img src="media/icon.png" alt="RechnungCheck App Icon" />
+        <span>RechnungCheck <span style="color:var(--muted);font-weight:500;">for macOS</span></span>
+      </div>
+      <div class="nav-right">
+        <a href="#videos"><span data-lang="de">Videos</span><span data-lang="en">Videos</span></a>
+        <a href="#pricing"><span data-lang="de">Kostenlos &amp; Pro</span><span data-lang="en">Free vs. Pro</span></a>
+        <a href="#privacy"><span data-lang="de">Datenschutz</span><span data-lang="en">Privacy</span></a>
+        <a href="#support"><span data-lang="de">Support</span><span data-lang="en">Support</span></a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button id="btn-de" class="active" onclick="setLang('de')">DE</button>
+          <button id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="badge">
+        <span data-lang="de">100&nbsp;% Offline · macOS App Sandbox · Einmalzahlung, kein Abo</span>
+        <span data-lang="en">100% Offline · macOS App Sandbox · One-Time Unlock, No Subscription</span>
+      </div>
+      <h1>
+        <span data-lang="de">E-Rechnungen auf dem Mac sofort prüfen, lesen &amp; exportieren</span>
+        <span data-lang="en">View, Validate &amp; Batch-Audit EU E-Invoices Offline on Mac</span>
+      </h1>
+      <p class="lead">
+        <span data-lang="de">Native macOS-App für XRechnung 3.0, ZUGFeRD / Factur-X (PDF/A-3 &amp; PDF/A-4) und Peppol BIS Billing 3.0. Keine Cloud-Uploads, keine Konten – getestet anhand von 82 offiziellen KoSIT- und OpenPeppol-Testfällen.</span>
+        <span data-lang="en">Native macOS app for Germany XRechnung 3.0, ZUGFeRD / Factur-X hybrid PDFs, and Peppol BIS Billing 3.0. Zero cloud uploads, zero accounts — verified against 82 official KoSIT &amp; OpenPeppol test cases.</span>
+      </p>
+    </section>
+
+    <section id="videos" class="section">
+      <h2>
+        <span data-lang="de">Workflow-Videos (Deutsch &amp; Englisch · 1080p)</span>
+        <span data-lang="en">Workflow Walkthrough Videos (English &amp; German · 1080p)</span>
+      </h2>
+      <p class="section-sub">
+        <span data-lang="de">1-Minuten-Überblick mit deutscher Sprachausgabe &amp; Untertiteln – von der Einzelansicht über ZUGFeRD-PDFs bis zur Ordner-Stapelprüfung und Excel-/DATEV-CSV-Ausgabe.</span>
+        <span data-lang="en">1-minute narrated &amp; captioned walkthrough covering readable DIN A4 rendering, private hybrid ZUGFeRD PDFs, batch folder audits, error diagnostics, and PDF/CSV exports.</span>
+      </p>
+      <div class="video-grid">
+        <div class="video-card">
+          <video controls controlsList="nodownload" playsinline preload="metadata" poster="media/poster-de.png">
+            <source src="media/rechnungcheck-workflow-de.mp4" type="video/mp4" />
+            <track kind="captions" src="media/captions-de.vtt" srclang="de" label="Deutsch" />
+          </video>
+          <div class="video-meta">
+            <div>
+              <strong>Deutsch — Workflow-Video (1080p)</strong>
+              <span>XRechnung · ZUGFeRD PDF/A-3 · Stapelprüfung · DIN 5008</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <video controls controlsList="nodownload" playsinline preload="metadata" poster="media/poster-en.png">
+            <source src="media/rechnungcheck-workflow-en.mp4" type="video/mp4" />
+            <track kind="captions" src="media/captions-en.vtt" srclang="en" label="English" />
+          </video>
+          <div class="video-meta">
+            <div>
+              <strong>English — Workflow Walkthrough (1080p)</strong>
+              <span>XRechnung · Factur-X PDF/A-3 · Batch Audit · Diagnostics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2>
+        <span data-lang="de">Kostenlos vs. Pro (Einmalzahlung, kein Abo)</span>
+        <span data-lang="en">Free vs. Pro (One-Time Upgrade, No Subscription)</span>
+      </h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <span class="tier-badge tier-free"><span data-lang="de">KOSTENLOS</span><span data-lang="en">FREE VIEWER</span></span>
+          <h3><span data-lang="de">Einzelansicht &amp; Basis-Status</span><span data-lang="en">Single-Invoice Viewer &amp; Status</span></h3>
+          <ul data-lang="de">
+            <li>Unbegrenzte DIN-A4-Einzelansicht für XRechnung-XML, Peppol-XML &amp; ZUGFeRD-PDFs (jeweils 1 Datei)</li>
+            <li>Automatische Erkennung von Profil, Steuersätzen, USt-IdNr., Steuernr. &amp; IBAN/BIC</li>
+            <li>Sofortiger Gültig-/Fehler-Status inkl. Fehleranzahl und Lesefehler-Meldungen</li>
+            <li>100&nbsp;% offline in der macOS-App-Sandbox – kein Konto, keine Cloud</li>
+          </ul>
+          <ul data-lang="en">
+            <li>Unlimited readable DIN A4 viewing for XRechnung XML, Peppol XML &amp; ZUGFeRD PDFs (1 invoice at a time)</li>
+            <li>Automatic profile detection, VAT breakdown, VAT/Tax IDs &amp; IBAN/BIC formatting</li>
+            <li>Instant Pass/Fail verdict, total error count, and syntax/PDF extraction errors</li>
+            <li>100% offline inside the macOS App Sandbox — no account, no cloud</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <span class="tier-badge tier-pro"><span data-lang="de">PRO · EINMALZAHLUNG · KEIN ABO</span><span data-lang="en">PRO · ONE-TIME UPGRADE · NO SUBSCRIPTION</span></span>
+          <h3><span data-lang="de">Diagnose, Stapelprüfung, Druck &amp; Export</span><span data-lang="en">Diagnostics, Batch Audits, Print &amp; Exports</span></h3>
+          <ul data-lang="de">
+            <li>Alle offiziellen Regel-IDs (EN 16931, BR-DE-*, Peppol, IBAN Mod 97) &amp; konkrete Korrekturhinweise</li>
+            <li>1-Klick-Kopieren einer fertigen Lieferanten-Rückfrage (für Mail / Outlook)</li>
+            <li>Unbegrenzte Ordner-Stapelprüfung mit Währungssummen, Suche &amp; Duplikaterkennung (DUP)</li>
+            <li>Nativer Druck (Cmd+P), DIN-A4-Vektor-PDF, Stapel-PDFs, strukturiertes JSON &amp; Excel-/DATEV-CSV</li>
+          </ul>
+          <ul data-lang="en">
+            <li>Every official Rule ID (EN 16931, BR-DE-*, Peppol, IBAN Mod-97) &amp; plain-language fix hints</li>
+            <li>1-click copy of a ready-to-paste supplier rejection email (for Mail / Outlook)</li>
+            <li>Unlimited folder batch audits with multi-currency totals, search &amp; duplicate detection (DUP)</li>
+            <li>Native Printing (Cmd+P), DIN A4 Vector PDF, Batch Folder PDFs, structured JSON &amp; Excel-/DATEV-ready CSV</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="section">
+      <h2>
+        <span data-lang="de">Datenschutzerklärung (Privacy Policy)</span>
+        <span data-lang="en">Privacy Policy</span>
+      </h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>
+            <span data-lang="de">Keine Datenerhebung – 100&nbsp;% lokal</span>
+            <span data-lang="en">Zero Data Collection — 100% Local</span>
+          </h3>
+          <p data-lang="de">RechnungCheck verarbeitet alle XML-Dateien und ZUGFeRD-/Factur-X-PDFs ausschließlich lokal im Arbeitsspeicher Ihres Macs. Die App besitzt keine Netzwerk-Berechtigungen (<code>com.apple.security.network.client</code> ist nicht gesetzt) und überträgt keinerlei Rechnungsdaten, Nutzungsstatistiken, Absturzberichte oder personenbezogene Daten an uns oder Dritte.</p>
+          <p data-lang="en">RechnungCheck parses and validates all XML and Factur-X/ZUGFeRD PDF files strictly in local memory on your Mac. The app declares zero network entitlements (no <code>com.apple.security.network.client</code>) and never transmits invoice payloads, analytics, telemetry, or personal data to us or any third party.</p>
+        </div>
+        <div class="info-card">
+          <h3>
+            <span data-lang="de">In-App-Kauf (Apple StoreKit 2)</span>
+            <span data-lang="en">In-App Purchase (Apple StoreKit 2)</span>
+          </h3>
+          <p data-lang="de">Der optionale einmalige Kauf von <strong>RechnungCheck Pro</strong> wird vollständig über den Mac App Store und das macOS-StoreKit-System von Apple abgewickelt. Wir erhalten dabei weder Ihre Zahlungsdaten noch Ihre Apple-ID.</p>
+          <p data-lang="en">The optional one-time <strong>RechnungCheck Pro</strong> purchase is processed exclusively by Apple via the Mac App Store and StoreKit 2. We never receive your payment details or Apple Account identity.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="section">
+      <h2>
+        <span data-lang="de">Support &amp; Hinweise</span>
+        <span data-lang="en">Support &amp; Scope</span>
+      </h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>
+            <span data-lang="de">Hilfe &amp; Fehler melden</span>
+            <span data-lang="en">Contact &amp; Bug Reports</span>
+          </h3>
+          <ul>
+            <li data-lang="de"><strong>Systemanforderungen:</strong> macOS 14 (Sonoma) oder neuer (Apple Silicon &amp; Intel).</li>
+            <li data-lang="en"><strong>Requirements:</strong> macOS 14 (Sonoma) or newer (Apple Silicon &amp; Intel).</li>
+            <li data-lang="de"><strong>Support-Portal:</strong> <a href="https://github.com/provostprovost/api-docs/issues">GitHub Issues (Support)</a> — bitte laden Sie dort <em>niemals</em> echte Kundenrechnungen mit sensiblen Daten hoch.</li>
+            <li data-lang="en"><strong>Support Portal:</strong> <a href="https://github.com/provostprovost/api-docs/issues">GitHub Issues (Support)</a> — please never attach confidential real customer invoices to public issues.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>
+            <span data-lang="de">Rechtlicher Hinweis</span>
+            <span data-lang="en">Informational Scope</span>
+          </h3>
+          <p data-lang="de">RechnungCheck führt eine deterministische technische Vorprüfung nach EN 16931, XRechnung 3.0, ZUGFeRD / Factur-X und Peppol BIS Billing 3.0 durch. Die App ersetzt keine Steuer- oder Rechtsberatung und übernimmt keine steuerrechtliche Haftung.</p>
+          <p data-lang="en">RechnungCheck provides deterministic technical preflight validation against EN 16931, XRechnung 3.0, Factur-X / ZUGFeRD, and Peppol BIS Billing 3.0 rules. It is provided for informational purposes only and does not constitute tax or legal advice.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Brian Provost · RechnungCheck for macOS</span>
+      <span><a href="../">← All Developer APIs &amp; Docs</a></span>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang;
+      document.getElementById('btn-de').classList.toggle('active', lang === 'de');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      try { localStorage.setItem('rc_lang', lang); } catch (e) {}
+    }
+    (function initLang() {
+      var saved = null;
+      try { saved = localStorage.getItem('rc_lang'); } catch (e) {}
+      var pref = saved || ((navigator.language || '').toLowerCase().startsWith('de') ? 'de' : 'en');
+      setLang(pref);
+    })();
+  </script>
+</body>
+</html>
